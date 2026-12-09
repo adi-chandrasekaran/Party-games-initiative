@@ -48,6 +48,98 @@ human-approved PR.
 | PR-32 | Preview-only owner administration dashboard | In review | `feat/pr-32-preview-admin-panel` |
 | PR-33 | Authenticated Figma shell promotion | In review | `feat/pr-33-authenticated-figma-shell` |
 | PR-34 | Recess shell redesign | In progress | `feat/pr-34-recess-shell` |
+| PR-35 | Recess Arcade game surfaces | In progress | `feat/pr-35-recess-games` |
+
+## PR-35: Recess Arcade Game Surfaces
+
+Bring the six Arcade games onto the Recess design so that opening a game no longer leaves the
+visual system the shell uses. Requested by the owner on 2026-12-08 while PR-34 was awaiting
+review; this branch is stacked on `feat/pr-34-recess-shell` and is reviewed as its own PR. The
+rules for game surfaces are recorded in
+[`docs/design/recess-reference.md`](../design/recess-reference.md#game-surfaces).
+
+### Scope
+
+- Imposter, Quiz Shooter, and Build A Beast (their own packages) and Flashcards, Quiz Bowl, and
+  Word Match (rendered by the hub): setup, lobby, play, and result screens, in light and dark
+  themes at desktop and narrow widths.
+- The games follow the hub's theme. The hub marks each embedded game document with
+  `data-forge-shell` and `data-forge-theme` and keeps the theme in step when it changes; the
+  games had no light theme before.
+- The Recess colour and type tokens move from the hub stylesheet to
+  `packages/design-tokens/recess.css` so the hub and the game packages read one definition.
+- The per-game deck picker and the "Back to Arcade" control shown around a running game.
+
+### Excluded
+
+- Game rules, scoring, room and realtime behavior, deck parsing, APIs, and persistence.
+- The 3D scene in Quiz Shooter and the battle simulation art in Build A Beast; only the
+  interface around them changes.
+- The four Planner tools, the sign-in gate, and the legacy stylesheets. With `?shell=figma` every
+  game keeps its previous appearance.
+- Deployment.
+
+### Test strategy
+
+- Existing launcher, micro-app, multiplayer host/join, deck-scoping, and Figma-boundary specs
+  keep passing unchanged; the restyle adds no new selectors they depend on.
+- Playwright: each embedded game document carries `data-forge-shell="recess"` and the hub's
+  theme, and switches when the theme control is used; with `shell=figma` it carries neither.
+- Playwright visual baselines for each game's opening screen in both themes at `1440 x 900` and
+  `390 x 844`, plus a played state for the three deck games using an uploaded test deck.
+- Unit test that the shared token file defines every token in both themes.
+
+**Acceptance gate:** all six games open, play, and return to the Arcade from the Recess shell in
+both themes; multiplayer host and join still work; no game page scrolls sideways at `390 px`;
+text on every game surface meets 4.5:1 contrast; the previous appearance is unchanged at
+`?shell=figma`; root lint, type-check, build, unit, integration, and Playwright suites pass.
+
+**Rollback:** revert this self-contained PR. No persisted application data is changed, and PR-34
+does not depend on it.
+
+### Verification evidence (2026-12-09, Linux, local PostgreSQL 16)
+
+`pnpm run quality` on `feat/pr-35-recess-games`:
+
+| Stage | Result |
+| --- | --- |
+| `workspace:check` | 3 of 3 pass |
+| `lint`, `type-check`, `build` | pass |
+| `test:unit` | 52 of 52 pass (6 new in `tests/unit/recess-tokens.test.mjs`) |
+| `test:integration` | 18 of 18 pass |
+| `test:e2e` | 77 pass, 4 fail (the pre-existing `figma-shell` `classes` baselines) |
+
+- The 11 tests in `tests/e2e/recess-games.visual.spec.mjs` pass against 36 new Linux baselines:
+  the opening screen of all six games and seven played states of the deck games, in both themes
+  at both widths. They also cover a full Imposter round, the theme following the hub while a
+  game is open, and an unmarked game document at `shell=figma`. The spec was run three times in
+  a row without a mismatch after its font wait was made explicit.
+- The token unit test checks every text and surface pairing at 4.5:1 in both themes.
+- The existing multiplayer host/join, launcher, micro-app, deck-scoping, and Figma-boundary specs
+  pass unchanged.
+- Quiz Shooter and Build A Beast were also played through by hand-driven scripts (host and a
+  second player: lobby, play, results) in both themes at both widths, with no sideways scroll.
+- The four `figma-shell` failures are the pre-existing `classes` baselines described under PR-34.
+
+### Changes beyond stylesheets
+
+- `apps/quiz-shooter/client/src/App.tsx`: the in-game message gains a class naming its kind
+  (correct, wrong, killed, hazard) so right and wrong can be marked. No logic or text changed.
+- `apps/imposter/index.html`: the Recess font stylesheet is linked after the game script. In the
+  head it held that script back until the fonts answered, and the script's start-up clears the
+  setup form, so a word typed early could be lost.
+- `scripts/stage-simple-microapps.mjs` copies the shared token file into a staged app that
+  ships a `recess-tokens.css`.
+
+### Known gaps
+
+- Quiz Shooter and Build A Beast identify their username, room-code, and beast-name fields by
+  placeholder only. The game-surface rules ask for a visible label; adding one is a markup
+  change left for a follow-up.
+- A chosen deck does not collapse the deck picker in the three deck games, so on a phone the
+  play surface starts below the fold.
+- macOS (`-darwin`) baselines for `recess-games.visual.spec.mjs` have not been generated.
+- The game pages load Bricolage Grotesque and DM Sans from Google Fonts, as the shell does.
 
 ## PR-34: Recess Shell Redesign
 

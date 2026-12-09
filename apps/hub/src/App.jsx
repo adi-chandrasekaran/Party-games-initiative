@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import AdminPage from "./AdminPage";
 import { shouldEnableFigmaShell } from "./authenticated-shell";
@@ -326,7 +326,20 @@ function buildCardBackground(accent, theme = "dark") {
   return `linear-gradient(135deg, ${hexToRgba(accent, shadow)} 0%, ${hexToRgba(accent, tint)} 42%, ${base} 100%)`;
 }
 
-function SameOriginMicroapp({ app, onBack, decks, selectedDeckId, onSelectDeck, onUploadDeck, figmaShellEnabled }) {
+function SameOriginMicroapp({ app, onBack, decks, selectedDeckId, onSelectDeck, onUploadDeck, figmaShellEnabled, shellSkin, theme }) {
+  const frameRef = useRef(null);
+
+  // The embedded app is a same-origin document, so the hub tells it which shell and theme it is
+  // drawn in (roadmap PR-35). The legacy shell leaves the document unmarked, as before.
+  const markFrameForShell = () => {
+    const root = frameRef.current?.contentDocument?.documentElement;
+    if (!root || shellSkin !== "recess") return;
+    root.dataset.forgeShell = "recess";
+    root.dataset.forgeTheme = theme;
+  };
+
+  useEffect(markFrameForShell, [shellSkin, theme]);
+
   const source = new URL(app.sameOriginEntry, window.location.origin);
   const previewRequested = new URLSearchParams(window.location.search).get("dev-auth") === "1";
   if (previewRequested) {
@@ -359,8 +372,12 @@ function SameOriginMicroapp({ app, onBack, decks, selectedDeckId, onSelectDeck, 
         <iframe
           className="sameOriginMicroappFrame"
           title={app.title}
+          ref={frameRef}
           src={`${source.pathname}${source.search}${source.hash}`}
-          onLoad={hideEmbeddedPreviewBackButton}
+          onLoad={(event) => {
+            hideEmbeddedPreviewBackButton(event);
+            markFrameForShell();
+          }}
         />
         {app.deckCapability !== "none" ? (
           <GameDeckLibrary
@@ -1539,6 +1556,8 @@ function ForgeShell({
           onSelectDeck={(deckId) => onSelectDeckForApp(app.id, deckId)}
           onUploadDeck={onUploadDeck}
           figmaShellEnabled={figmaShellEnabled}
+          shellSkin={shellSkin}
+          theme={theme}
         />
       );
     }

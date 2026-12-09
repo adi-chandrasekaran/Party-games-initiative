@@ -5,6 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Imposter Who</title>
   <script src="forge-preview-config.js"></script>
+  <script>
+    // Take the shell and theme from the hub page that embeds this game before the first paint,
+    // so the Recess surface does not flash the previous design. The hub keeps both in step
+    // afterwards; opened on its own, this page stays unmarked.
+    try {
+      var hub = window.parent !== window ? window.parent.document.documentElement.dataset : null;
+      if (hub && hub.forgeShell === "recess") {
+        document.documentElement.dataset.forgeShell = "recess";
+        document.documentElement.dataset.forgeTheme = hub.forgeTheme === "dark" ? "dark" : "light";
+      }
+    } catch (error) {
+      // A cross-origin parent cannot be read; leave the page unmarked.
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="recess-tokens.css">
   <link rel="stylesheet" href="style.css">
   <style>
   .party-back-button {
@@ -176,6 +193,9 @@
 </div>
 
 <script src="script.js"></script>
+<!-- Recess fonts. Kept after the game script on purpose: a stylesheet in the head would hold
+     that script back until the fonts answered, and its start-up clears the setup form. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
 
 </body>
 </html>

@@ -1,0 +1,65 @@
+/*
+ * Recess design tokens (ADR-0008, docs/design/recess-reference.md).
+ *
+ * One definition for the hub shell and for every app that draws a Recess surface. The tokens
+ * apply only to a document whose root carries `data-forge-shell="recess"`; the hub sets that
+ * attribute on itself and on each same-origin game document it embeds, together with
+ * `data-forge-theme`. A document without the attribute is unaffected.
+ */
+
+:root[data-forge-shell='recess'] {
+  --rx-ground: #ffffff;
+  --rx-surface: #f3f3f8;
+  --rx-raised: #14142b;
+  --rx-hover: #e4e4ee;
+  --rx-ink: #14142b;
+  --rx-muted: #55556b;
+  --rx-line: #d8d8e4;
+  --rx-line-strong: #c9c9d6;
+  --rx-field: #ffffff;
+  --rx-link: #2b3fe0;
+  --rx-focus: #2b3fe0;
+  --rx-tab-on: #14142b;
+  --rx-tab-on-ink: #ffffff;
+
+  /* Blocks keep their colour, and the text on them, in both themes. */
+  --rx-cobalt: #2b3fe0;
+  --rx-cobalt-hover: #1f2fb8;
+  --rx-on-cobalt: #ffffff;
+  --rx-on-cobalt-muted: #e3e6ff;
+  --rx-yellow: #ffc933;
+  --rx-on-yellow: #14142b;
+  --rx-on-yellow-muted: #3a3320;
+  --rx-on-raised: #ffffff;
+  --rx-on-raised-muted: #c9c9d6;
+  --rx-ok: #0b6b3a;
+  --rx-ok-surface: #dff5e8;
+  --rx-error: #b3261e;
+  --rx-error-surface: #fde4e1;
+
+  --rx-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  --rx-text: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rx-rail-width: 104px;
+  --rx-topbar-height: 60px;
+  --rx-tabbar-height: 73px;
+}
+
+:root[data-forge-shell='recess'][data-forge-theme='dark'] {
+  --rx-ground: #0f0f1a;
+  --rx-surface: #1a1a28;
+  --rx-raised: #25253a;
+  --rx-hover: #25253a;
+  --rx-ink: #f4f4fa;
+  --rx-muted: #a9a9bd;
+  --rx-line: #34344a;
+  --rx-line-strong: #4a4a63;
+  --rx-field: #0f0f1a;
+  --rx-link: #a3aeff;
+  --rx-focus: #a3aeff;
+  --rx-tab-on: #f4f4fa;
+  --rx-tab-on-ink: #14142b;
+  --rx-ok: #7be0a8;
+  --rx-ok-surface: #143524;
+  --rx-error: #ff9d96;
+  --rx-error-surface: #3d1a18;
+}

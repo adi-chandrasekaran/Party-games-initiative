@@ -49,6 +49,7 @@ type Mode =
   | "podium";
 
 type Role = "host" | "player" | null;
+type ResultKind = "correct" | "wrong" | "killed" | "hazard";
 type SharedDeck = {
   id: string;
   title: string;
@@ -271,6 +272,9 @@ export default function App() {
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [countdownEndsAt, setCountdownEndsAt] = useState<number | null>(null);
   const [toast, setToast] = useState("");
+  // Presentation only: which kind of result the in-game message reports, so the stylesheet can
+  // mark right and wrong. It applies only while that message is the one on screen.
+  const [resultToast, setResultToast] = useState<{ label: string; kind: ResultKind } | null>(null);
 
   const roleRef = useRef<Role>(role);
   const playerRef = useRef<Player | null>(player);
@@ -573,6 +577,7 @@ export default function App() {
     const correct = result.kind === "correct";
 
     setToast(result.label);
+    setResultToast({ label: result.label, kind: result.kind });
 
     socket.emit(
       "answer-result",
@@ -668,7 +673,16 @@ export default function App() {
           question={currentQuestion}
           onResult={submitResult}
         />
-        {toast && <div className="event-toast">{toast}</div>}
+        {toast && (
+          <div
+            className={[
+              "event-toast",
+              resultToast?.label === toast ? `event-toast-${resultToast.kind}` : ""
+            ].join(" ")}
+          >
+            {toast}
+          </div>
+        )}
       </div>
     );
   }

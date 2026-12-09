@@ -57,6 +57,11 @@ list. Public games can be hosted or joined by any authenticated AISC member usin
 Forge identity. The launcher lists hosted multiplayer games (Imposter, Quiz Shooter, Build A
 Beast) separately from deck study games (Flashcards, Quiz Bowl, Word Match).
 
+In the Recess shell all six games are drawn on Recess game surfaces and follow the shell's light
+or dark theme, including while a game is open. A running game shows a "Back to Arcade" control
+and, where the game uses decks, a deck picker for that game only. Their rules, rooms, and scoring
+are unchanged, and the legacy shell at `?shell=figma` shows each game as it was.
+
 ### Imposter
 
 - Supports manual secret words.

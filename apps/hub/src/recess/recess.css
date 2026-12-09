@@ -7,58 +7,7 @@
  * inside `.rx-legacy` and still rely on the legacy element rules.
  */
 
-:root[data-forge-shell='recess'] {
-  --rx-ground: #ffffff;
-  --rx-surface: #f3f3f8;
-  --rx-raised: #14142b;
-  --rx-hover: #e4e4ee;
-  --rx-ink: #14142b;
-  --rx-muted: #55556b;
-  --rx-line: #d8d8e4;
-  --rx-line-strong: #c9c9d6;
-  --rx-field: #ffffff;
-  --rx-link: #2b3fe0;
-  --rx-focus: #2b3fe0;
-  --rx-tab-on: #14142b;
-  --rx-tab-on-ink: #ffffff;
-
-  /* Blocks keep their colour, and the text on them, in both themes. */
-  --rx-cobalt: #2b3fe0;
-  --rx-cobalt-hover: #1f2fb8;
-  --rx-on-cobalt: #ffffff;
-  --rx-on-cobalt-muted: #e3e6ff;
-  --rx-yellow: #ffc933;
-  --rx-on-yellow: #14142b;
-  --rx-on-yellow-muted: #3a3320;
-  --rx-on-raised: #ffffff;
-  --rx-on-raised-muted: #c9c9d6;
-  --rx-ok: #0b6b3a;
-  --rx-error: #b3261e;
-
-  --rx-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
-  --rx-text: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --rx-rail-width: 104px;
-  --rx-topbar-height: 60px;
-  --rx-tabbar-height: 73px;
-}
-
-:root[data-forge-shell='recess'][data-forge-theme='dark'] {
-  --rx-ground: #0f0f1a;
-  --rx-surface: #1a1a28;
-  --rx-raised: #25253a;
-  --rx-hover: #25253a;
-  --rx-ink: #f4f4fa;
-  --rx-muted: #a9a9bd;
-  --rx-line: #34344a;
-  --rx-line-strong: #4a4a63;
-  --rx-field: #0f0f1a;
-  --rx-link: #a3aeff;
-  --rx-focus: #a3aeff;
-  --rx-tab-on: #f4f4fa;
-  --rx-tab-on-ink: #14142b;
-  --rx-ok: #7be0a8;
-  --rx-error: #ff9d96;
-}
+@import '@forge/design-tokens/recess.css';
 
 /* The legacy sheet paints the body with !important under the Figma attribute. */
 :root[data-forge-shell='recess'] body {
@@ -1309,6 +1258,429 @@
   opacity: 1;
 }
 
+/* ---------- Game surfaces (roadmap PR-35) ---------- */
+
+/*
+ * The deck games and the frame around an embedded game keep their components and class names;
+ * these rules redraw them to docs/design/recess-reference.md#game-surfaces. The legacy sheet
+ * sets most of these properties with !important, so the overrides do too. None of this applies
+ * to the Figma shell, which has no `.rx-legacy` wrapper.
+ */
+
+/* Back control, shared by every game. */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .workspaceBackButton {
+  position: static !important;
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  border: 2px solid var(--rx-ink) !important;
+  border-radius: 999px !important;
+  background: var(--rx-ground) !important;
+  color: var(--rx-ink) !important;
+  box-shadow: none !important;
+  font: 700 16px/1 var(--rx-text) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .workspaceBackButton:hover {
+  background: var(--rx-hover) !important;
+}
+
+/* Frame around an embedded game: back control and deck picker share one row above it. */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .sameOriginMicroapp {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(560px, 1fr) !important;
+  gap: 12px !important;
+  min-height: calc(100dvh - 40px) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .sameOriginMicroappToolbar {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .sameOriginMicroappCanvas {
+  display: contents;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .sameOriginMicroappFrame {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 100% !important;
+  min-height: 560px !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--rx-ground) !important;
+}
+
+/* Deck picker: fields shared by the drawer above an embedded game and the panel in a deck game. */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibrary {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--rx-surface) !important;
+  box-shadow: none !important;
+  gap: 12px !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibrary label {
+  gap: 8px !important;
+  color: var(--rx-ink) !important;
+  font: 700 14px/1.3 var(--rx-text) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibrary :is(select, input) {
+  min-height: 44px !important;
+  padding: 0 14px !important;
+  border: 2px solid var(--rx-line-strong) !important;
+  border-radius: 16px !important;
+  background: var(--rx-field) !important;
+  color: var(--rx-ink) !important;
+  font: 400 16px/1.3 var(--rx-text) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibrary input[type='file'] {
+  padding: 8px 14px !important;
+  font-size: 14px !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckUpload {
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckUpload > * {
+  margin: 0 !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .panelButton.ghost {
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  border: 2px solid var(--rx-ink) !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--rx-ink) !important;
+  box-shadow: none !important;
+  font: 700 16px/1 var(--rx-text) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .panelButton.ghost:hover:not(:disabled) {
+  background: var(--rx-hover) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .panelButton:disabled {
+  opacity: 0.55 !important;
+  cursor: not-allowed !important;
+}
+
+/* The drawer becomes a pill in the toolbar row that opens a panel over the game. */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibraryCompact {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  width: auto !important;
+  max-height: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  overflow: visible !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibraryCompact summary {
+  min-height: 44px !important;
+  white-space: nowrap;
+  gap: 10px;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--rx-surface) !important;
+  color: var(--rx-ink) !important;
+  font: 700 16px/1 var(--rx-text) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  list-style: none;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibraryCompact summary:hover,
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibraryCompact[open] summary {
+  background: var(--rx-hover) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibraryCompact summary small {
+  color: var(--rx-muted) !important;
+  font: 500 14px/1 var(--rx-text) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibraryCompact .gameDeckLibraryFields {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 6;
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px !important;
+  border: 2px solid var(--rx-line-strong);
+  border-radius: 24px;
+  background: var(--rx-ground);
+}
+
+/* Deck games: Flashcards, Quiz Bowl, Word Match. */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameView {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 16px 0 24px !important;
+  gap: 20px !important;
+  color: var(--rx-ink);
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameTopBar {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameTopBar h3 {
+  margin: 0 !important;
+  color: var(--rx-ink) !important;
+  font: 800 48px/1 var(--rx-display) !important;
+  letter-spacing: -0.03em !important;
+  text-align: left !important;
+  text-transform: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameTopBar p {
+  margin: 8px 0 0 !important;
+  color: var(--rx-muted) !important;
+  font: 400 18px/1.4 var(--rx-text) !important;
+  text-align: left !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameView .emptyState {
+  padding: 28px !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--rx-surface) !important;
+  color: var(--rx-muted) !important;
+  box-shadow: none !important;
+  font: 400 16px/1.4 var(--rx-text) !important;
+  text-align: left !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameView .progress-bar {
+  height: 8px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--rx-hover) !important;
+  overflow: hidden;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameView .progress-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: var(--rx-ink) !important;
+  box-shadow: none !important;
+}
+
+/* The action in a deck game is an ink pill; cobalt is kept for games played together. */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameView .panelButton:not(.ghost) {
+  min-height: 48px !important;
+  padding: 0 24px !important;
+  background: var(--rx-tab-on) !important;
+  color: var(--rx-tab-on-ink) !important;
+  font: 700 16px/1 var(--rx-text) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameView .panelButton:not(.ghost):hover {
+  background: var(--rx-tab-on) !important;
+  opacity: 0.88;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameView > .panelButton {
+  align-self: flex-end;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeChoiceRow {
+  gap: 12px !important;
+}
+
+/* Flashcards: the term is the yellow face, the definition the dark one. */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipCard {
+  width: min(560px, 100%) !important;
+  height: 320px !important;
+  padding: 0 !important;
+  border-radius: 24px !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipFace {
+  gap: 12px !important;
+  padding: 32px !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--rx-yellow) !important;
+  color: var(--rx-on-yellow) !important;
+  box-shadow: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipFace.back {
+  background: var(--rx-raised) !important;
+  color: var(--rx-on-raised) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipFace span {
+  color: var(--rx-on-yellow-muted) !important;
+  font: 700 14px/1 var(--rx-text) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipFace strong {
+  color: inherit !important;
+  font: 800 clamp(24px, 3.4vw, 40px)/1.15 var(--rx-display) !important;
+  letter-spacing: -0.02em !important;
+  overflow-wrap: anywhere;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipFace small {
+  color: var(--rx-on-yellow-muted) !important;
+  font: 500 14px/1 var(--rx-text) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipFace.back :is(span, small) {
+  color: var(--rx-on-raised-muted) !important;
+}
+
+/* Quiz Bowl */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeQuizQuestion {
+  padding: 28px !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--rx-yellow) !important;
+  color: var(--rx-on-yellow) !important;
+  box-shadow: none !important;
+  font: 500 20px/1.35 var(--rx-text) !important;
+  text-align: left !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeQuizQuestion strong {
+  color: inherit !important;
+  font-family: var(--rx-display) !important;
+  font-weight: 800 !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeQuizChoices {
+  gap: 12px !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeQuizChoice,
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeMatchChip {
+  min-height: 56px !important;
+  padding: 12px 18px !important;
+  border: 2px solid transparent !important;
+  border-radius: 16px !important;
+  background: var(--rx-surface) !important;
+  color: var(--rx-ink) !important;
+  box-shadow: none !important;
+  font: 500 16px/1.35 var(--rx-text) !important;
+  text-align: left !important;
+  transform: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeQuizChoice:hover,
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeMatchChip:hover {
+  background: var(--rx-hover) !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy :is(.arcadeQuizChoice.correct, .arcadeMatchChip.matched) {
+  border-color: var(--rx-ok) !important;
+  background: var(--rx-ok-surface) !important;
+  color: var(--rx-ok) !important;
+  font-weight: 700 !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy :is(.arcadeQuizChoice.wrong, .arcadeMatchChip.wrong) {
+  border-color: var(--rx-error) !important;
+  background: var(--rx-error-surface) !important;
+  color: var(--rx-error) !important;
+  font-weight: 700 !important;
+}
+
+/* Right and wrong are never shown by colour alone. Matched chips already print a tick. */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeQuizChoice.correct::before {
+  content: '\2713\00a0';
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy :is(.arcadeQuizChoice.wrong, .arcadeMatchChip.wrong)::before {
+  content: '\2717\00a0';
+}
+
+/* Word Match */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeMatchGrid {
+  gap: 20px !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeMatchLabel {
+  margin: 0 0 8px !important;
+  color: var(--rx-muted) !important;
+  font: 700 14px/1 var(--rx-text) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeMatchChip {
+  display: block;
+  width: 100% !important;
+  margin: 0 0 8px !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeMatchChip.selected {
+  border-color: var(--rx-on-yellow) !important;
+  background: var(--rx-yellow) !important;
+  color: var(--rx-on-yellow) !important;
+  font-weight: 700 !important;
+}
+
+/* Finished */
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameFinish {
+  gap: 12px !important;
+  padding: 40px 28px !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--rx-surface) !important;
+  box-shadow: none !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameFinish h4 {
+  margin: 0 !important;
+  color: var(--rx-ink) !important;
+  font: 800 36px/1.1 var(--rx-display) !important;
+  letter-spacing: -0.02em !important;
+}
+
+:root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameFinish p {
+  margin: 0 !important;
+  color: var(--rx-muted) !important;
+  font: 400 18px/1.4 var(--rx-text) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipFace {
+    transition: none !important;
+  }
+}
+
 /* ---------- Narrow layout ---------- */
 
 @media (max-width: 760px) {
@@ -1451,6 +1823,27 @@
 
   .rx-strip {
     padding: 20px;
+  }
+
+  :root[data-forge-shell='recess'] .rx-shell .rx-legacy .sameOriginMicroapp {
+    min-height: calc(100dvh - var(--rx-topbar-height) - var(--rx-tabbar-height) - 16px) !important;
+  }
+
+  :root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeGameTopBar h3 {
+    font-size: 36px !important;
+  }
+
+  /* Beside the back control there is only room for the pill's name. */
+  :root[data-forge-shell='recess'] .rx-shell .rx-legacy .gameDeckLibraryCompact summary small {
+    display: none;
+  }
+
+  :root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeFlipCard {
+    height: 280px !important;
+  }
+
+  :root[data-forge-shell='recess'] .rx-shell .rx-legacy .arcadeMatchGrid {
+    gap: 12px !important;
   }
 
   .rx-head .rx-tabs--scroll .rx-tab {

@@ -1,3 +1,5 @@
+@import "../../../../packages/design-tokens/recess.css";
+
 * {
   box-sizing: border-box;
 }
@@ -711,4 +713,797 @@ button {
 .partyBackBtn:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+/*
+ * Recess surface (roadmap PR-35, docs/design/recess-reference.md#game-surfaces).
+ *
+ * Applies only when the hub marks this document with data-forge-shell="recess"; it also sets
+ * data-forge-theme, which the shared tokens imported at the top of this file read. Without the
+ * attribute every rule above is unchanged. Keep this block last: it relies on source order to
+ * follow the rules it restyles. The 3D scene keeps its own art; only the interface around and
+ * over it is restyled.
+ */
+:root[data-forge-shell="recess"] {
+  color-scheme: light;
+}
+
+:root[data-forge-shell="recess"][data-forge-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-forge-shell="recess"],
+:root[data-forge-shell="recess"] body,
+:root[data-forge-shell="recess"] #root {
+  background: var(--rx-ground);
+  color: var(--rx-ink);
+  font-family: var(--rx-text);
+}
+
+:root[data-forge-shell="recess"] body {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+:root[data-forge-shell="recess"] :focus-visible {
+  outline: 3px solid var(--rx-focus);
+  outline-offset: 2px;
+}
+
+:root[data-forge-shell="recess"] .app-shell,
+:root[data-forge-shell="recess"] .countdown-screen,
+:root[data-forge-shell="recess"] .waiting-screen,
+:root[data-forge-shell="recess"] .podium-screen,
+:root[data-forge-shell="recess"] .host-dashboard-screen {
+  background: var(--rx-ground);
+  color: var(--rx-ink);
+}
+
+/* Titles */
+:root[data-forge-shell="recess"] h1,
+:root[data-forge-shell="recess"] h2,
+:root[data-forge-shell="recess"] h3 {
+  color: var(--rx-ink);
+  font-family: var(--rx-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+:root[data-forge-shell="recess"] .hero-card h1,
+:root[data-forge-shell="recess"] .waiting-card h1,
+:root[data-forge-shell="recess"] .podium-card h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+:root[data-forge-shell="recess"] .hero-card h1 {
+  margin: 0 0 16px;
+  font-size: clamp(44px, 5vw, 64px);
+}
+
+:root[data-forge-shell="recess"] .waiting-card h1,
+:root[data-forge-shell="recess"] .podium-card h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(36px, 5vw, 56px);
+}
+
+:root[data-forge-shell="recess"] .panel h2 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+:root[data-forge-shell="recess"] .leaderboard h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Opening screen: the game name on the ground, the form in a surface block. */
+:root[data-forge-shell="recess"] .landing {
+  align-items: start;
+  padding: 32px 24px 40px;
+}
+
+:root[data-forge-shell="recess"] .hero-card {
+  padding: 8px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:root[data-forge-shell="recess"] .hero-card p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--rx-muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+:root[data-forge-shell="recess"] .badge-row {
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* Chips */
+:root[data-forge-shell="recess"] .badge {
+  padding: 4px 12px;
+  border: 1.5px solid var(--rx-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rx-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* The line above a result title is a paragraph, not a chip. */
+:root[data-forge-shell="recess"] p.badge {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--rx-link);
+  font-size: 16px;
+}
+
+/* Panels */
+:root[data-forge-shell="recess"] .panel,
+:root[data-forge-shell="recess"] .game-hud,
+:root[data-forge-shell="recess"] .leaderboard,
+:root[data-forge-shell="recess"] .host-topbar,
+:root[data-forge-shell="recess"] .waiting-card,
+:root[data-forge-shell="recess"] .podium-card {
+  border: 0;
+  border-radius: 24px;
+  background: var(--rx-surface);
+  color: var(--rx-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:root[data-forge-shell="recess"] .panel {
+  padding: 28px;
+}
+
+:root[data-forge-shell="recess"] .form-stack {
+  gap: 14px;
+}
+
+:root[data-forge-shell="recess"] .form-stack p {
+  margin: 0;
+}
+
+/* The divider carries an inline colour from the previous design. */
+:root[data-forge-shell="recess"] .form-stack hr {
+  height: 0;
+  margin: 6px 0;
+  border: 0 !important;
+  border-top: 1px solid var(--rx-line) !important;
+}
+
+:root[data-forge-shell="recess"] .muted {
+  color: var(--rx-muted);
+  font-size: 14px;
+}
+
+/* Fields */
+:root[data-forge-shell="recess"] .input,
+:root[data-forge-shell="recess"] .textarea,
+:root[data-forge-shell="recess"] .select {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid var(--rx-line-strong);
+  border-radius: 16px;
+  background: var(--rx-field);
+  color: var(--rx-ink);
+}
+
+:root[data-forge-shell="recess"] .textarea {
+  min-height: 210px;
+}
+
+:root[data-forge-shell="recess"] .input::placeholder,
+:root[data-forge-shell="recess"] .textarea::placeholder {
+  color: var(--rx-muted);
+  opacity: 1;
+}
+
+:root[data-forge-shell="recess"] .input:focus-visible,
+:root[data-forge-shell="recess"] .textarea:focus-visible,
+:root[data-forge-shell="recess"] .select:focus-visible {
+  outline: 3px solid var(--rx-focus);
+  outline-offset: 2px;
+}
+
+:root[data-forge-shell="recess"] .fileUpload span {
+  color: var(--rx-ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-forge-shell="recess"] .fileUpload input {
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--rx-muted);
+  font-size: 14px;
+}
+
+:root[data-forge-shell="recess"] .fileUpload input::file-selector-button {
+  min-height: 44px;
+  margin-right: 12px;
+  padding: 0 20px;
+  border: 2px solid var(--rx-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rx-ink);
+  font: 700 15px/1 var(--rx-text);
+  cursor: pointer;
+}
+
+:root[data-forge-shell="recess"] .fileUpload input::file-selector-button:hover {
+  background: var(--rx-hover);
+}
+
+/* Buttons: one cobalt primary action per screen, outlined pills for everything else. */
+:root[data-forge-shell="recess"] .primary-btn,
+:root[data-forge-shell="recess"] .secondary-btn,
+:root[data-forge-shell="recess"] .danger-btn {
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  box-shadow: none;
+  font-family: var(--rx-text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:root[data-forge-shell="recess"] .primary-btn {
+  background: var(--rx-cobalt);
+  color: var(--rx-on-cobalt);
+}
+
+:root[data-forge-shell="recess"] .primary-btn:hover {
+  background: var(--rx-cobalt-hover);
+}
+
+/* Restarting and ending are outlined, including the restart offered on the podium. */
+:root[data-forge-shell="recess"] .secondary-btn,
+:root[data-forge-shell="recess"] .podium-card .primary-btn {
+  border-color: var(--rx-ink);
+  background: transparent;
+  color: var(--rx-ink);
+}
+
+:root[data-forge-shell="recess"] .secondary-btn:hover,
+:root[data-forge-shell="recess"] .podium-card .primary-btn:hover {
+  background: var(--rx-hover);
+}
+
+:root[data-forge-shell="recess"] .danger-btn {
+  border-color: var(--rx-error);
+  background: transparent;
+  color: var(--rx-error);
+}
+
+:root[data-forge-shell="recess"] .danger-btn:hover {
+  background: var(--rx-error-surface);
+}
+
+:root[data-forge-shell="recess"] .primary-btn:disabled,
+:root[data-forge-shell="recess"] .secondary-btn:disabled,
+:root[data-forge-shell="recess"] .danger-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+:root[data-forge-shell="recess"] .secondary-btn:disabled:hover {
+  background: transparent;
+}
+
+:root[data-forge-shell="recess"] .button-row {
+  align-items: center;
+  gap: 12px;
+}
+
+/* Room code: the thing the host shares, on the group colour. */
+:root[data-forge-shell="recess"] .room-code {
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--rx-cobalt);
+  color: var(--rx-on-cobalt);
+  font-family: var(--rx-display);
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+/* Leaderboard */
+:root[data-forge-shell="recess"] .leaderboard {
+  padding: 20px;
+}
+
+/* Inside another panel it is a plain section of that panel. */
+:root[data-forge-shell="recess"] .panel .leaderboard,
+:root[data-forge-shell="recess"] .waiting-card .leaderboard,
+:root[data-forge-shell="recess"] .podium-card .leaderboard {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+:root[data-forge-shell="recess"] .form-stack > .leaderboard {
+  margin-top: 6px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rx-line);
+}
+
+:root[data-forge-shell="recess"] .leaderboard .muted {
+  margin: 0;
+}
+
+:root[data-forge-shell="recess"] .leader-row {
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rx-line);
+  text-align: left;
+}
+
+:root[data-forge-shell="recess"] .leader-row:last-child {
+  border-bottom: 0;
+}
+
+:root[data-forge-shell="recess"] .leader-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:root[data-forge-shell="recess"] .leader-row strong {
+  font-size: 18px;
+}
+
+:root[data-forge-shell="recess"] .animated-leaderboard {
+  animation: none;
+}
+
+/*
+ * In play: solid panels over the 3D scene. The scene is rebuilt for each question; the backdrop
+ * behind it stays dark in both themes so the change does not flash the page ground.
+ */
+:root[data-forge-shell="recess"] .game-screen {
+  background: var(--rx-raised);
+  color: var(--rx-ink);
+}
+
+:root[data-forge-shell="recess"][data-forge-theme="dark"] .game-screen {
+  background: var(--rx-ground);
+}
+
+:root[data-forge-shell="recess"] .game-hud {
+  top: 16px;
+  left: 16px;
+  width: min(620px, calc(100vw - 32px));
+  padding: 16px 20px;
+}
+
+:root[data-forge-shell="recess"] .game-hud h2 {
+  margin: 0 0 6px;
+  color: var(--rx-muted);
+  font-family: var(--rx-text);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:root[data-forge-shell="recess"] .current-question {
+  font-family: var(--rx-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+:root[data-forge-shell="recess"] .hud-meta {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+:root[data-forge-shell="recess"] .game-hud .muted {
+  margin: 10px 0 0;
+}
+
+:root[data-forge-shell="recess"] .floating-leaderboard {
+  top: 16px;
+  right: 16px;
+  padding: 16px 20px;
+}
+
+:root[data-forge-shell="recess"] .event-toast {
+  max-width: calc(100vw - 32px);
+  padding: 12px 22px;
+  border: 2px solid var(--rx-line-strong);
+  background: var(--rx-surface);
+  color: var(--rx-ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Right and wrong: the token colour on its tint, with a mark as well as the words. */
+:root[data-forge-shell="recess"] .event-toast-correct {
+  border-color: var(--rx-ok);
+  background: var(--rx-ok-surface);
+  color: var(--rx-ok);
+}
+
+:root[data-forge-shell="recess"] .event-toast-wrong,
+:root[data-forge-shell="recess"] .event-toast-killed,
+:root[data-forge-shell="recess"] .event-toast-hazard {
+  border-color: var(--rx-error);
+  background: var(--rx-error-surface);
+  color: var(--rx-error);
+}
+
+:root[data-forge-shell="recess"] .event-toast-correct::before {
+  content: "\2713\00a0";
+}
+
+:root[data-forge-shell="recess"] .event-toast-wrong::before,
+:root[data-forge-shell="recess"] .event-toast-killed::before,
+:root[data-forge-shell="recess"] .event-toast-hazard::before {
+  content: "\2715\00a0";
+}
+
+/* Countdown: a cobalt block, the same colour in both themes. */
+:root[data-forge-shell="recess"] .countdown-card {
+  width: min(560px, calc(100vw - 32px));
+  padding: 40px 28px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--rx-cobalt);
+  color: var(--rx-on-cobalt);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:root[data-forge-shell="recess"] .countdown-card p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+:root[data-forge-shell="recess"] .countdown-card .muted {
+  color: var(--rx-on-cobalt-muted);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+:root[data-forge-shell="recess"] .countdown-number {
+  margin: 8px 0 12px;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--rx-on-cobalt);
+  font-family: var(--rx-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  animation: none;
+  filter: none;
+}
+
+/* Waiting room and podium */
+:root[data-forge-shell="recess"] .waiting-screen,
+:root[data-forge-shell="recess"] .podium-screen {
+  padding: 24px 0;
+}
+
+:root[data-forge-shell="recess"] .waiting-card,
+:root[data-forge-shell="recess"] .podium-card {
+  width: min(820px, calc(100vw - 32px));
+  padding: 32px;
+}
+
+:root[data-forge-shell="recess"] .waiting-card > .muted {
+  margin: 0 0 24px;
+  font-size: 16px;
+}
+
+:root[data-forge-shell="recess"] .spotlight {
+  display: none;
+}
+
+:root[data-forge-shell="recess"] .podium-card,
+:root[data-forge-shell="recess"] .podium-place {
+  animation: none;
+}
+
+:root[data-forge-shell="recess"] .podium-stage {
+  gap: 12px;
+  margin: 24px auto;
+  max-width: 640px;
+}
+
+:root[data-forge-shell="recess"] .podium-place {
+  gap: 4px;
+  min-width: 0;
+}
+
+:root[data-forge-shell="recess"] .podium-crown {
+  font-size: 36px;
+  line-height: 1;
+  filter: none;
+}
+
+:root[data-forge-shell="recess"] .podium-player {
+  max-width: 100%;
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+:root[data-forge-shell="recess"] .podium-score {
+  margin-bottom: 4px;
+  color: var(--rx-muted);
+  font-weight: 700;
+}
+
+:root[data-forge-shell="recess"] .podium-block {
+  border-radius: 16px 16px 0 0;
+  background: var(--rx-raised);
+  color: var(--rx-on-raised);
+  box-shadow: none;
+  font-family: var(--rx-display);
+  font-size: 56px;
+  font-weight: 800;
+}
+
+:root[data-forge-shell="recess"] .first .podium-block {
+  background: var(--rx-cobalt);
+  color: var(--rx-on-cobalt);
+}
+
+:root[data-forge-shell="recess"] .center-row {
+  margin-top: 24px;
+}
+
+/* Host dashboard */
+:root[data-forge-shell="recess"] .host-topbar {
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+:root[data-forge-shell="recess"] .host-topbar .muted {
+  margin: 0 0 6px;
+}
+
+:root[data-forge-shell="recess"] .host-room-code {
+  color: var(--rx-ink);
+  font-family: var(--rx-display);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+:root[data-forge-shell="recess"] .status-pill {
+  padding: 6px 14px;
+  border: 1.5px solid var(--rx-line-strong);
+  background: transparent;
+  color: var(--rx-ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+
+:root[data-forge-shell="recess"] .countdown-strip {
+  margin: 16px 0;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--rx-raised);
+  color: var(--rx-on-raised);
+  font-weight: 700;
+  animation: none;
+}
+
+:root[data-forge-shell="recess"] .host-grid {
+  gap: 16px;
+  margin-top: 16px;
+}
+
+:root[data-forge-shell="recess"] .host-grid .panel h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+:root[data-forge-shell="recess"] .host-grid .muted {
+  margin: 0;
+}
+
+:root[data-forge-shell="recess"] .player-tile {
+  min-height: 44px;
+  border: 2px solid var(--rx-line-strong);
+  border-radius: 16px;
+  background: var(--rx-field);
+  color: var(--rx-ink);
+  font-family: var(--rx-text);
+}
+
+:root[data-forge-shell="recess"] .player-tile:hover {
+  border-color: var(--rx-ink);
+  background: var(--rx-field);
+}
+
+:root[data-forge-shell="recess"] .finished-player {
+  border-color: var(--rx-ok);
+}
+
+:root[data-forge-shell="recess"] .selected-player,
+:root[data-forge-shell="recess"] .selected-player:hover {
+  border-color: var(--rx-link);
+  background: var(--rx-field);
+  transform: none;
+}
+
+:root[data-forge-shell="recess"] .player-tile span {
+  color: var(--rx-muted);
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+
+:root[data-forge-shell="recess"] .player-tile small {
+  color: var(--rx-muted);
+  font-size: 13px;
+}
+
+/* Meter: decorative; the count is printed under it. */
+:root[data-forge-shell="recess"] .progress-track {
+  background: var(--rx-line);
+}
+
+:root[data-forge-shell="recess"] .progress-fill {
+  background: var(--rx-link);
+}
+
+:root[data-forge-shell="recess"] .progress-detail h3 {
+  font-size: 28px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+:root[data-forge-shell="recess"] .progress-detail .muted {
+  margin-top: 6px;
+}
+
+:root[data-forge-shell="recess"] .big-score {
+  margin: 16px 0;
+  color: var(--rx-ink);
+  font-family: var(--rx-display);
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+:root[data-forge-shell="recess"] .stat-grid span {
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--rx-field);
+  color: var(--rx-muted);
+  font-size: 14px;
+}
+
+:root[data-forge-shell="recess"] .stat-grid strong {
+  color: var(--rx-ink);
+  font-family: var(--rx-display);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* The first two figures are the right and wrong counts, each named in words. */
+:root[data-forge-shell="recess"] .stat-grid span:nth-child(1),
+:root[data-forge-shell="recess"] .stat-grid span:nth-child(1) strong {
+  background: var(--rx-ok-surface);
+  color: var(--rx-ok);
+}
+
+:root[data-forge-shell="recess"] .stat-grid span:nth-child(2),
+:root[data-forge-shell="recess"] .stat-grid span:nth-child(2) strong {
+  background: var(--rx-error-surface);
+  color: var(--rx-error);
+}
+
+:root[data-forge-shell="recess"] .mini-podium {
+  margin-top: 16px;
+}
+
+:root[data-forge-shell="recess"] .mini-podium h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+:root[data-forge-shell="recess"] .mini-podium-row {
+  gap: 12px;
+}
+
+:root[data-forge-shell="recess"] .mini-podium-card {
+  min-width: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--rx-field);
+  overflow-wrap: anywhere;
+}
+
+:root[data-forge-shell="recess"] .mini-podium-card span {
+  color: var(--rx-link);
+  font-family: var(--rx-display);
+  font-weight: 800;
+}
+
+:root[data-forge-shell="recess"] .mini-podium-card small {
+  color: var(--rx-muted);
+}
+
+:root[data-forge-shell="recess"] .partyBackBtn {
+  border: 2px solid var(--rx-ink);
+  background: var(--rx-ground);
+  color: var(--rx-ink);
+  box-shadow: none;
+  font-family: var(--rx-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  :root[data-forge-shell="recess"] .landing {
+    gap: 20px;
+    padding: 20px 16px 32px;
+  }
+
+  :root[data-forge-shell="recess"] .panel {
+    padding: 20px;
+  }
+
+  :root[data-forge-shell="recess"] .room-code {
+    font-size: 36px;
+  }
+
+  :root[data-forge-shell="recess"] .host-dashboard-screen {
+    padding: 16px;
+  }
+
+  :root[data-forge-shell="recess"] .waiting-card,
+  :root[data-forge-shell="recess"] .podium-card {
+    padding: 24px 20px;
+  }
+
+  :root[data-forge-shell="recess"] .floating-leaderboard {
+    top: auto;
+    right: 16px;
+    bottom: 16px;
+    width: calc(100vw - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-forge-shell="recess"] .player-tile,
+  :root[data-forge-shell="recess"] .partyBackBtn {
+    transition: none;
+  }
+
+  :root[data-forge-shell="recess"] .player-tile:hover,
+  :root[data-forge-shell="recess"] .partyBackBtn:hover {
+    transform: none;
+  }
 }

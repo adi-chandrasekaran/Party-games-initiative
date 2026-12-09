@@ -401,3 +401,320 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+/*
+ * Recess surface (roadmap PR-35, docs/design/recess-reference.md#game-surfaces).
+ *
+ * Applies only when the hub marks this document with data-forge-shell="recess"; it also sets
+ * data-forge-theme, which the shared tokens in recess-tokens.css read. Without the attribute
+ * every rule above is unchanged. Keep this block last: it relies on source order to follow the
+ * rules it restyles.
+ */
+:root[data-forge-shell="recess"] body {
+  color: var(--rx-ink);
+  background: var(--rx-ground);
+  font-family: var(--rx-text);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+:root[data-forge-shell="recess"] .bg {
+  display: none;
+}
+
+:root[data-forge-shell="recess"] .center {
+  gap: 16px;
+  padding: 80px 24px 40px;
+}
+
+:root[data-forge-shell="recess"] :focus-visible {
+  outline: 3px solid var(--rx-focus);
+  outline-offset: 2px;
+}
+
+/* Titles */
+:root[data-forge-shell="recess"] h1,
+:root[data-forge-shell="recess"] h2 {
+  color: var(--rx-ink);
+  font-family: var(--rx-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: none;
+}
+
+:root[data-forge-shell="recess"] h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+}
+
+:root[data-forge-shell="recess"] h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+}
+
+:root[data-forge-shell="recess"] .imposterHero {
+  gap: 12px;
+}
+
+:root[data-forge-shell="recess"] .badge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--rx-link);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+:root[data-forge-shell="recess"] .heroCopy {
+  max-width: 620px;
+  color: var(--rx-muted);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+:root[data-forge-shell="recess"] .screen .muted,
+:root[data-forge-shell="recess"] #sharedDeckStatus {
+  /* The status line carries an inline white colour from the previous design. */
+  color: var(--rx-muted) !important;
+  font-weight: 400 !important;
+}
+
+/* Panels */
+:root[data-forge-shell="recess"] .imposterSetupCard,
+:root[data-forge-shell="recess"] .playerPanel,
+:root[data-forge-shell="recess"] .roundPanel,
+:root[data-forge-shell="recess"] .resultPanel {
+  padding: 28px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--rx-surface);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+:root[data-forge-shell="recess"] .imposterSetupCard {
+  gap: 16px;
+}
+
+:root[data-forge-shell="recess"] .imposterSetupCard label span {
+  color: var(--rx-ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Fields */
+:root[data-forge-shell="recess"] input,
+:root[data-forge-shell="recess"] select,
+:root[data-forge-shell="recess"] textarea {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 2px solid var(--rx-line-strong);
+  border-radius: 16px;
+  background: var(--rx-field);
+  color: var(--rx-ink);
+}
+
+:root[data-forge-shell="recess"] input::placeholder,
+:root[data-forge-shell="recess"] textarea::placeholder {
+  color: var(--rx-muted);
+  opacity: 1;
+}
+
+:root[data-forge-shell="recess"] #playersScreen input {
+  width: min(420px, 100%);
+}
+
+/* Buttons: one cobalt primary action per screen, outlined pills for everything else. */
+:root[data-forge-shell="recess"] .imposterSetupCard button,
+:root[data-forge-shell="recess"] .topButtons button,
+:root[data-forge-shell="recess"] #continueBtn,
+:root[data-forge-shell="recess"] #holdBtn,
+:root[data-forge-shell="recess"] #playersScreen button,
+:root[data-forge-shell="recess"] #passScreen button,
+:root[data-forge-shell="recess"] #startScreen button,
+:root[data-forge-shell="recess"] #voteScreen button,
+:root[data-forge-shell="recess"] #resultScreen button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--rx-cobalt);
+  color: var(--rx-on-cobalt);
+  box-shadow: none;
+  font-family: var(--rx-text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  /* Labels are written in capitals in the markup; show them in sentence case. */
+  text-transform: lowercase;
+}
+
+:root[data-forge-shell="recess"] .imposterSetupCard button::first-letter,
+:root[data-forge-shell="recess"] .topButtons button::first-letter,
+:root[data-forge-shell="recess"] #continueBtn::first-letter,
+:root[data-forge-shell="recess"] #holdBtn::first-letter,
+:root[data-forge-shell="recess"] #playersScreen button::first-letter,
+:root[data-forge-shell="recess"] #passScreen button::first-letter,
+:root[data-forge-shell="recess"] #startScreen button::first-letter,
+:root[data-forge-shell="recess"] #voteScreen button::first-letter,
+:root[data-forge-shell="recess"] #resultScreen button::first-letter {
+  text-transform: uppercase;
+}
+
+:root[data-forge-shell="recess"] .imposterSetupCard button:hover,
+:root[data-forge-shell="recess"] #continueBtn:hover,
+:root[data-forge-shell="recess"] #holdBtn:hover,
+:root[data-forge-shell="recess"] #playersScreen button:hover,
+:root[data-forge-shell="recess"] #startScreen button:hover {
+  background: var(--rx-cobalt-hover);
+}
+
+:root[data-forge-shell="recess"] .topButtons button,
+:root[data-forge-shell="recess"] #playersScreen button[onclick="addPlayer()"],
+:root[data-forge-shell="recess"] #passScreen button[onclick="nextPlayer()"] {
+  border-color: var(--rx-ink);
+  background: transparent;
+  color: var(--rx-ink);
+}
+
+:root[data-forge-shell="recess"] .topButtons button:hover,
+:root[data-forge-shell="recess"] #playersScreen button[onclick="addPlayer()"]:hover,
+:root[data-forge-shell="recess"] #passScreen button[onclick="nextPlayer()"]:hover {
+  background: var(--rx-hover);
+}
+
+:root[data-forge-shell="recess"] .topButtons {
+  top: 16px;
+  right: 16px;
+  gap: 8px;
+}
+
+:root[data-forge-shell="recess"] .topButtons button {
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--rx-ground);
+}
+
+:root[data-forge-shell="recess"] #playersScreen button,
+:root[data-forge-shell="recess"] #passScreen button,
+:root[data-forge-shell="recess"] #startScreen button {
+  width: min(420px, 100%);
+}
+
+/* Players */
+:root[data-forge-shell="recess"] #playersList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 640px;
+}
+
+:root[data-forge-shell="recess"] #playersList:empty {
+  display: none;
+}
+
+:root[data-forge-shell="recess"] .playerTag {
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 6px 4px 18px;
+  background: var(--rx-surface);
+  color: var(--rx-ink);
+  font-weight: 700;
+}
+
+/* The remove control is a 28 px glyph inside a 44 px target. */
+:root[data-forge-shell="recess"] #playersScreen .removePlayerBtn {
+  width: 36px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: var(--rx-hover);
+  color: var(--rx-ink);
+  font-size: 14px;
+  text-transform: none;
+}
+
+/* Pass the phone. The id pair outranks the shared button rule for this screen. */
+:root[data-forge-shell="recess"] #passScreen #holdBtn {
+  min-height: 168px;
+  border-radius: 24px;
+  font-family: var(--rx-display);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  touch-action: none;
+  user-select: none;
+}
+
+:root[data-forge-shell="recess"] #wordDisplay {
+  min-height: 1.1em;
+  margin: 8px 0;
+  font-size: clamp(36px, 5vw, 64px);
+  overflow-wrap: anywhere;
+}
+
+/* Voting */
+:root[data-forge-shell="recess"] #voteGrid {
+  width: min(560px, 100%);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+:root[data-forge-shell="recess"] .voteBox {
+  min-height: 72px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--rx-surface);
+  color: var(--rx-ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+:root[data-forge-shell="recess"] .voteBox:hover {
+  background: var(--rx-hover);
+}
+
+/* Results */
+:root[data-forge-shell="recess"] .resultBox {
+  gap: 12px;
+  justify-items: center;
+}
+
+:root[data-forge-shell="recess"] .resultBox p {
+  color: var(--rx-muted);
+  font-size: 18px;
+}
+
+:root[data-forge-shell="recess"] .party-back-button {
+  border: 2px solid var(--rx-ink);
+  background: var(--rx-ground);
+  color: var(--rx-ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  font-family: var(--rx-text);
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  :root[data-forge-shell="recess"] .center {
+    padding: 84px 16px 32px;
+  }
+
+  :root[data-forge-shell="recess"] .imposterSetupCard {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-forge-shell="recess"] .screen,
+  :root[data-forge-shell="recess"] .resultBox {
+    animation: none;
+    transition: none;
+  }
+}

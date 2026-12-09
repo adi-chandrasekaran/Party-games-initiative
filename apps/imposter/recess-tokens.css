@@ -1,0 +1,6 @@
+/*
+ * Shared Recess tokens. When this app is staged into the hub, the staging script replaces this
+ * file with the contents of packages/design-tokens/recess.css; the import below keeps a
+ * standalone `vite` run of this app working from the same single definition.
+ */
+@import "../../packages/design-tokens/recess.css";

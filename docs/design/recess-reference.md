@@ -68,6 +68,30 @@ things done on your own. Do not rotate colours for decoration, and do not use gr
 - **Note card:** a yellow card for the owner's private notes (yellow marks personal content).
 - **Chip:** an outlined pill naming a type, such as Club or Class.
 
+## Game Surfaces
+
+The six Arcade games use the same tokens as the shell (`packages/design-tokens/recess.css`) and
+follow the hub's theme. A game is still its own page with its own layout; these rules keep it in
+the same family.
+
+- **Ground and panels:** the page is `--rx-ground`; setup forms, lobbies, and result panels are
+  `--rx-surface` blocks with a 24 px radius. No gradients, glows, glass blur, or text shadows.
+- **Group colour:** games you host or join with friends (Imposter, Quiz Shooter, Build A Beast)
+  use cobalt for their main action and highlighted surfaces. Deck study games (Flashcards, Quiz
+  Bowl, Word Match) use yellow for the surface being studied, with an ink pill as the action.
+  This matches the launcher tiles that open them.
+- **Titles:** the game name is set in Bricolage Grotesque 800 in sentence or title case, never
+  all capitals.
+- **Buttons:** pills at least 44 px tall. One primary action per screen; secondary actions are
+  outlined. Leaving or restarting is always an outlined button.
+- **Fields:** selects, text inputs, and text areas use `--rx-field` with a 2 px
+  `--rx-line-strong` border, a 16 px radius, and a 44 px minimum height. Every field has a
+  visible label.
+- **Right and wrong:** `--rx-ok` and `--rx-error` on their `--rx-ok-surface` and
+  `--rx-error-surface` tints, always with a word or mark as well as the colour.
+- **Game art:** the Quiz Shooter 3D scene and the Build A Beast battle view keep their own art;
+  only the interface around them follows these rules.
+
 ## Accessibility
 
 Text contrast is at least 4.5:1. Every control is a real button, link, or input with an
