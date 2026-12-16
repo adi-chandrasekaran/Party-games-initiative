@@ -75,6 +75,12 @@ fails four Recess game screenshots on the unpinned Ubuntu image. The pinned Play
 exposes a separate mismatch in the deck-game labels and the masked narrow profile cards.
 PR-36 standardizes the visual test image and uses a fixed profile fixture before reviewing
 the affected screenshots.
+The [first full containerized source CI run](https://github.com/adi-chandrasekaran/Party-games-initiative/actions/runs/49740826677)
+also exposed concurrent preview session requests replacing each other's stored sessions. PR-36
+covers concurrent preview initialization with an integration regression.
+The [school CI run](https://github.com/aischennai/aisc-forge/actions/runs/49740856192) also
+showed subpixel text antialiasing in the Build A Beast native select in both themes. The
+Recess game visual suite uses grayscale Chromium text rendering for consistent comparisons.
 
 **Excluded.** New app behavior, UI redesign, production deployment, managed-service or
 database-data migration, and unpublished work from other branches or checkouts.

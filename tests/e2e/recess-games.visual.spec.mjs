@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 
+// Native controls can otherwise switch between grayscale and subpixel text in headless Chromium.
+test.use({ launchOptions: { args: ["--disable-lcd-text"] } });
+
 // A fixed deck, added to the bootstrap response so the deck games have known cards to draw.
 const deck = {
   id: "visual-deck",
