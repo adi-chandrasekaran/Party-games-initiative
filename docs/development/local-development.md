@@ -12,57 +12,49 @@ test -f "$(git rev-parse --show-toplevel)/AGENTS.md"
 
 Do not infer the canonical repository from a folder name or an absolute filesystem path.
 
-## Platform Startup
+## Install dependencies and create local databases
 
-Use the pinned package manager and lockfile:
+Use Node 22 and the pnpm version pinned in `package.json`.
 
 ```bash
 corepack enable
 pnpm install --frozen-lockfile
-pnpm dev
 ```
 
-`pnpm dev` stages and builds the hub, then starts the one platform server. Open the URL printed by
-that server (port `8787` by default). The hub, API, realtime namespaces, and all micro-app routes
-are served from that same origin.
-
-## Environment Files
-
-- Commit `.env.example` with safe placeholders.
-- Never commit Google client secrets, database credentials, session secrets, or real tokens.
-- Tests use isolated local values and disposable data.
-- PostgreSQL persistence is required. The documented local test database URL is
-  `postgresql://forge:forge-local-password@127.0.0.1:5432/forge`; do not use this example for a
-  shared or production database.
-- PR-09 uses `GOOGLE_CLIENT_ID` to verify Google ID tokens. Set `TRUSTED_ORIGINS` to the comma-
-  separated browser origins that may make authenticated mutations in production. Never configure
-  `AUTH_TEST_GOOGLE_FIXTURES` outside automated tests; it is ignored unless `NODE_ENV=test`.
-
-## Authenticated Interface and Local Preview Link
-
-The Recess interface is the normal Forge interface once a user has completed the configured
-Supabase Google sign-in. Add `shell=figma` to the URL to load the legacy Figma shell instead; the
-choice lasts until the page is reloaded without it. Do not add `dev-auth=1` to an ordinary authenticated or hosted URL.
-Google Workspace approval is still required before AISC users can complete that sign-in.
-
-For design and game-function work that must remain available before that Workspace approval,
-use the separate local preview below. It preserves the same interface but creates a local-only
-test session; it never grants hosted access.
-
-For visual and game-function work that should not require a Supabase sign-in, start a separate
-local process with both explicit preview switches enabled:
+In a local PostgreSQL instance, create `forge` and `forge_preview` with access for the local
+development role. For example, if the role named `forge` can create local databases:
 
 ```bash
-FORGE_LOCAL_PREVIEW=true VITE_ENABLE_LOCAL_PREVIEW=true PLATFORM_SERVER_PORT=8790 pnpm dev
+createdb -h 127.0.0.1 -U forge forge
+createdb -h 127.0.0.1 -U forge forge_preview
 ```
 
-Open `http://localhost:8790/?dev-auth=1&workspace=arcade`. The route asks the local server to
-create the `Local Forge Preview` admin session, so it exercises the normal Forge APIs, realtime
-authorization, and game routes. It is unavailable unless both flags are set, and the server
-returns `404` whenever `NODE_ENV=production`; never set either preview flag in Fly or another
-hosted environment. Opening the same URL without the flags keeps the normal authentication gate.
+Export `DATABASE_URL` with your local development PostgreSQL connection string. For the quality
+gate, use a separate disposable database. The workflow in `.github/workflows/quality.yml` shows
+the CI database and credentials used only for disposable tests.
 
-## Deployment Constraint
+## Google OAuth on localhost
 
-Do not add production deployment steps during the local refactor phase. Deployment design begins
-only after the roadmap's local exit gate is met.
+1. Copy `apps/hub/.env.example` to `apps/hub/.env` and set `SUPABASE_URL` and
+   `SUPABASE_PUBLISHABLE_KEY` using the Supabase project's public settings. The OAuth command
+   supplies the matching browser configuration. Keep real secrets and credentials out of Git.
+2. Confirm Google is enabled in Supabase and `http://localhost:8787` is allowed as a redirect.
+   Google Workspace approval may be required for AISC accounts.
+3. Run `pnpm run dev:oauth` and browse to `http://localhost:8787`. Use the Google button to sign
+   in with a verified AISC account.
+
+## Local UI and game preview
+
+Run `pnpm run dev:preview` and open `http://127.0.0.1:8788`. The preview enters the Recess
+interface as the local preview identity, with the same game routes, APIs, multiplayer, and
+Planner tools. Add `?workspace=arcade` to start in the Arcade. Add `shell=figma` as a query
+parameter to review the legacy shell.
+
+The preview uses the `forge_preview` database on the local PostgreSQL server from
+`DATABASE_URL`. Set `PREVIEW_DATABASE_URL` if the preview database is on a different local
+PostgreSQL instance. Both commands can run at the same time in separate terminals. Each has its
+own browser build and the preview uses a separate session cookie. Preview access is confined to
+the loopback server. Keep the preview flags disabled in hosted settings.
+
+`pnpm dev` is the underlying platform development command used by existing automation. It
+stages the hub and starts the platform server that serves the hub, API, realtime, and games.

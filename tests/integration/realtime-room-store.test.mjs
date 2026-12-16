@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-const databaseUrl = "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
+const databaseUrl = process.env.DATABASE_URL || "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
 const { RealtimeRoomStore, createRealtimePool } = await import("../../apps/platform-server/src/realtime-room-store.js");
 
 test("realtime rooms are shared, expire, and can be cleaned up", async () => {

@@ -3,6 +3,10 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  publicDir: process.env.HUB_PUBLIC_DIR || "public",
+  build: {
+    outDir: process.env.HUB_DIST_DIR || "dist",
+  },
   server: {
     proxy: {
       "/api": {

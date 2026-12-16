@@ -13,7 +13,9 @@ import { registerQuizShooterRealtime } from "../../quiz-shooter/server/src/index
 import { registerBuildABeastRealtime } from "../../build-a-beast/server/src/index.js";
 
 const port = platformServerPort();
-const staticRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../hub/dist");
+const staticRoot = process.env.HUB_STATIC_ROOT
+  ? path.resolve(process.env.HUB_STATIC_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../hub/dist");
 
 const httpServer = await startHubApiServer({ port, staticRoot });
 const realtime = new Server(httpServer, { cors: { origin: true, credentials: true } });

@@ -32,13 +32,17 @@ test("Quiz Shooter hosts and joins a room through the hub origin", async ({ brow
   const players = await createPlayers(browser, "quiz");
   try {
     const host = await openGame(players.hostPage, "Quiz Shooter");
-    await host.getByPlaceholder("AISC username").fill("Quiz host");
+    const hostName = host.getByPlaceholder("AISC username");
+    await expect(hostName).toHaveValue(/^quiz_host_/);
+    await hostName.fill("Quiz host");
     await host.getByRole("button", { name: "Host Game" }).click();
     await expect(host.getByRole("heading", { name: "Host Room", exact: true })).toBeVisible();
     const roomCode = await host.locator(".room-code").textContent();
 
     const player = await openGame(players.playerPage, "Quiz Shooter");
-    await player.getByPlaceholder("AISC username").fill("Quiz player");
+    const playerName = player.getByPlaceholder("AISC username");
+    await expect(playerName).toHaveValue(/^quiz_player_/);
+    await playerName.fill("Quiz player");
     await player.getByPlaceholder("Room code").fill(roomCode ?? "");
     await player.getByRole("button", { name: "Join as Player" }).click();
     await expect(player.getByRole("heading", { name: "Waiting for Host", exact: true })).toBeVisible();

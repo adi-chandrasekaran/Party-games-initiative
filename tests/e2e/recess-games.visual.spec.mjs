@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { fileURLToPath } from "node:url";
+
+// Native controls can otherwise switch between grayscale and subpixel text in headless Chromium.
+test.use({ launchOptions: { args: ["--disable-lcd-text"] } });
 
 // A fixed deck, added to the bootstrap response so the deck games have known cards to draw.
 const deck = {
@@ -66,10 +70,17 @@ async function settleFonts(root) {
   );
 }
 
+const snapshotStyle = fileURLToPath(new URL("./recess-game-snapshots.css", import.meta.url));
+
 async function snapshot(page, name) {
   await settleFonts(page.locator("html"));
   await expectNoHorizontalOverflow(page);
-  await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, maxDiffPixels: 200, timeout: 15_000 });
+  await expect(page).toHaveScreenshot(`${name}.png`, {
+    fullPage: true,
+    maxDiffPixels: 200,
+    timeout: 15_000,
+    stylePath: snapshotStyle,
+  });
 }
 
 for (const [viewportName, viewport] of viewports) {

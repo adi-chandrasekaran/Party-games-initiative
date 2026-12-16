@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-process.env.DATABASE_URL = "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
+process.env.DATABASE_URL ||= "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
 
 const { closePostgresStore, migratePostgresStore, readPostgresStore, writePostgresStore } = await import("../../apps/hub/postgres-store.js");
 const defaultStore = { users: [], sessions: {}, games: { counts: {}, history: [], userPlays: {}, ratings: [] }, decks: [], chats: { threads: [] }, privateApps: { all: [], invites: {}, memberships: {}, requests: {} } };

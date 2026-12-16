@@ -27,6 +27,22 @@ async function signUp(page, query = "workspace=arcade") {
   await page.getByRole("button", { name: "Create account" }).click();
 }
 
+async function useFixedVisualProfile(page) {
+  await page.route("**/api/bootstrap", async (route) => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    if (payload.user) {
+      payload.user = {
+        ...payload.user,
+        name: "Recess Test",
+        username: "recess_visual",
+        email: "recess-visual@aischennai.org",
+      };
+    }
+    await route.fulfill({ response, json: payload });
+  });
+}
+
 async function signUpIntoRecess(page) {
   await signUp(page);
   await expect(page.locator("html")).toHaveAttribute("data-forge-shell", "recess");
@@ -48,6 +64,7 @@ for (const [viewportName, viewport] of viewports) {
   for (const theme of ["light", "dark"]) {
     test(`Recess shell ${viewportName} ${theme}`, async ({ page }) => {
       await page.setViewportSize(viewport);
+      await useFixedVisualProfile(page);
       await signUpIntoRecess(page);
       await expect(page.locator("html")).toHaveAttribute("data-forge-theme", "light");
       if (theme === "dark") {
@@ -64,8 +81,6 @@ for (const [viewportName, viewport] of viewports) {
           fullPage: true,
           maxDiffPixels: 200,
           timeout: 15_000,
-          // Name, username, and email are unique to each test account.
-          mask: snapshot === "profile" ? [page.locator(".rx-identity"), page.locator(".rx-details")] : [],
         });
       }
     });
