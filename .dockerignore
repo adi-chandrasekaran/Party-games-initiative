@@ -3,9 +3,15 @@
 node_modules
 **/node_modules
 **/dist
+apps/hub/dist-local-preview
+apps/hub/dist-google-oauth
+apps/hub/public/microapps
+apps/hub/data/store.json
+.pnpm-store
+**/.turbo
 test-results
 playwright-report
 Party games initiative.code-workspace
 *.log
-.env
-apps/hub/.env
+**/.env
+**/.env.*

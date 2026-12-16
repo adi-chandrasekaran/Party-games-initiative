@@ -20,6 +20,7 @@ const databaseUrl = preview
   ? process.env.PREVIEW_DATABASE_URL || process.env.DATABASE_URL
   : process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error("Set DATABASE_URL or, for preview, PREVIEW_DATABASE_URL.");
+if (!URL.canParse(databaseUrl)) throw new Error("Use a valid PostgreSQL connection URL.");
 
 const database = new URL(databaseUrl);
 if (!["postgres:", "postgresql:"].includes(database.protocol)) {
