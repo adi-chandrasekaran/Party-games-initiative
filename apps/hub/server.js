@@ -241,9 +241,17 @@ function sanitizeUser(user) {
   return safe;
 }
 
+function isDedicatedLocalPreview() {
+  return localPreviewEnabled() && process.env.FORGE_PREVIEW_AUTO_ENTRY === "true";
+}
+
+function sessionCookieName() {
+  return isDedicatedLocalPreview() ? "forge_local_preview_session" : COOKIE_NAME;
+}
+
 function currentUserFromRequest(req, store) {
   const cookies = parseCookies(req);
-  const sessionId = cookies[COOKIE_NAME];
+  const sessionId = cookies[sessionCookieName()];
   const session = sessionId ? store.sessions[sessionId] : null;
   const userId = typeof session === "string" ? session : session?.userId;
   if (session && typeof session === "object" && Date.parse(session.expiresAt || "") <= Date.now()) return null;
@@ -286,7 +294,8 @@ function canAccessOwnerDashboard(user) {
 }
 
 function legacyPasswordAuthDisabled() {
-  return process.env.NODE_ENV === "production" && process.env.ALLOW_LEGACY_PASSWORD_AUTH !== "true";
+  const allowed = process.env.ALLOW_LEGACY_PASSWORD_AUTH;
+  return allowed === "false" || (process.env.NODE_ENV === "production" && allowed !== "true");
 }
 
 function localPreviewEnabled() {
@@ -452,7 +461,7 @@ async function handleSignup(req, res) {
   store.users.push(user);
   const sessionId = createSession(store, user.id);
   await writeStore(store);
-  setCookie(res, COOKIE_NAME, sessionId);
+  setCookie(res, sessionCookieName(), sessionId);
   json(res, 201, await bootstrapPayload(store, user));
 }
 
@@ -486,7 +495,7 @@ async function handleLogin(req, res) {
 
   const sessionId = createSession(store, user.id);
   await writeStore(store);
-  setCookie(res, COOKIE_NAME, sessionId);
+  setCookie(res, sessionCookieName(), sessionId);
   json(res, 200, await bootstrapPayload(store, user));
 }
 
@@ -541,7 +550,7 @@ async function handleGoogleAuth(req, res) {
 
   const sessionId = createSession(store, user.id, Number.isFinite(profile.sessionTtlMs) ? profile.sessionTtlMs : sessionTtlMs);
   await writeStore(store);
-  setCookie(res, COOKIE_NAME, sessionId);
+  setCookie(res, sessionCookieName(), sessionId);
   json(res, 200, await bootstrapPayload(store, user));
 }
 
@@ -580,7 +589,7 @@ async function handleSupabaseAuth(req, res) {
 
   const sessionId = createSession(store, user.id);
   await writeStore(store);
-  setCookie(res, COOKIE_NAME, sessionId);
+  setCookie(res, sessionCookieName(), sessionId);
   json(res, 200, await bootstrapPayload(store, user));
 }
 
@@ -613,7 +622,7 @@ async function handleLocalPreviewSession(req, res) {
 
   const sessionId = createSession(store, user.id);
   await writeStore(store);
-  setCookie(res, COOKIE_NAME, sessionId);
+  setCookie(res, sessionCookieName(), sessionId);
   json(res, 200, await bootstrapPayload(store, user));
 }
 
@@ -649,19 +658,19 @@ async function handleResetPassword(req, res) {
 
   const sessionId = createSession(store, user.id);
   await writeStore(store);
-  setCookie(res, COOKIE_NAME, sessionId);
+  setCookie(res, sessionCookieName(), sessionId);
   json(res, 200, await bootstrapPayload(store, user));
 }
 
 async function handleLogout(req, res) {
   const store = await readStore();
   const cookies = parseCookies(req);
-  const sessionId = cookies[COOKIE_NAME];
+  const sessionId = cookies[sessionCookieName()];
   if (sessionId) {
     deleteSession(store, sessionId);
     await writeStore(store);
   }
-  clearCookie(res, COOKIE_NAME);
+  clearCookie(res, sessionCookieName());
   json(res, 200, { ok: true });
 }
 
@@ -1233,6 +1242,13 @@ export function createHubApiServer({ staticRoot } = {}) {
   const routePath = url.pathname.startsWith("/api/") ? url.pathname.slice(4) : url.pathname;
 
   try {
+    if (isDedicatedLocalPreview() && req.method === "GET" && url.pathname === "/" && !url.searchParams.has("dev-auth")) {
+      url.searchParams.set("dev-auth", "1");
+      res.writeHead(302, { Location: url.pathname + url.search });
+      res.end();
+      return;
+    }
+
     if (req.method === "OPTIONS") {
       res.writeHead(204, {
         "Access-Control-Allow-Methods": "GET,POST,PATCH,OPTIONS",

@@ -10,6 +10,7 @@ human-approved PR.
 - `In progress`: active branch and implementation.
 - `In review`: PR open; awaiting human review.
 - `Complete`: merged by a human and acceptance evidence recorded.
+- `Merged; follow-up required`: merged by a human with remaining checks tracked separately.
 - `Blocked`: documented dependency prevents progress.
 
 ## Local Refactor Phase
@@ -46,9 +47,54 @@ human-approved PR.
 | PR-30 | Preview-only deck library scoping | In review | `feat/pr-30-preview-deck-scoping` |
 | PR-31 | Preview-only request feedback submission | In review | `feat/pr-31-preview-feedback-submission` |
 | PR-32 | Preview-only owner administration dashboard | In review | `feat/pr-32-preview-admin-panel` |
-| PR-33 | Authenticated Figma shell promotion | In review | `feat/pr-33-authenticated-figma-shell` |
-| PR-34 | Recess shell redesign | In progress | `feat/pr-34-recess-shell` |
-| PR-35 | Recess Arcade game surfaces | In progress | `feat/pr-35-recess-games` |
+| PR-33 | Authenticated Figma shell promotion | Complete | `feat/pr-33-authenticated-figma-shell` |
+| PR-34 | Recess shell redesign | Merged; follow-up required | `feat/pr-34-recess-shell` |
+| PR-35 | Recess Arcade game surfaces | Merged; follow-up required | `feat/pr-35-recess-games` |
+
+## Repository Handoff
+
+| ID | Milestone | Status | Required branch |
+|---|---|---|---|
+| PR-36 | Prepare the source repository for AISC handoff | In progress | `feat/pr-36-repository-handoff` |
+| PR-37 | Import Forge into the AISC repository | Planned | `feat/pr-37-aisc-forge-import` |
+
+### PR-36: Source Repository Handoff
+
+**Scope.** Preserve the Recess shell and game surfaces from source `main`. Finish the separate
+local Google OAuth and UI/game preview commands and reconcile the contributor documentation
+against the merged source. Source commit `45f800e` contains the PR-33, PR-34, and PR-35 merges
+via `7000ac5`, `9618bea`, and `45f800e` respectively. This roadmap previously listed
+all three as active. The architecture summary described the
+pre-PR-13 multiprocess runtime, but the current build serves the hub, staged games, API, and
+realtime on the platform server. The original feature catalog footer still called Figma the
+canonical shell, while ADR-0008 and the hub select Recess by default.
+
+**Excluded.** New app behavior, UI redesign, production deployment, managed-service or
+database-data migration, and unpublished work from other branches or checkouts.
+
+**Acceptance and tests.** Run the root quality gate against disposable PostgreSQL, keep Google
+OAuth at its existing localhost origin, and verify that preview is loopback-only with its own
+build, data, and session. Check all ten launchers and the affected legacy visual baselines.
+Record any outstanding checks for reviewers.
+
+**Rollback.** Revert the cleanup commits on the source repository. Existing repositories,
+database records, and Google/Supabase settings require no rollback.
+
+### PR-37: Import into aischennai/aisc-forge
+
+**Scope.** Import the reviewed, tracked source tree on top of the school repository's existing
+default branch, preserve its README introduction, and identify the school repository as the
+destination for future edits and PRs once the import merges.
+
+**Excluded.** Source branch and tag history, local environment files, generated output, database
+exports, Google/Supabase settings, and GitHub administration or deployment changes.
+
+**Acceptance and tests.** Account for every tracked source path. Verify runtime, test files, and
+configuration match PR-36 byte for byte and run the school repository's quality workflow.
+Review and merge PR-36 before merging the import.
+
+**Rollback.** Close the open import PR or revert its merge through a school-repository PR. The
+source repository retains the original project and history.
 
 ## PR-35: Recess Arcade Game Surfaces
 

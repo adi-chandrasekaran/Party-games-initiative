@@ -8,15 +8,14 @@ real credentials.
 
 1. In `apps/hub/.env`, set matching `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`,
    `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY`. In Supabase, enable Google and add
-   `http://localhost:8787` as a redirect URL. From the repository root, run `pnpm dev` and open
+   `http://localhost:8787` as a redirect URL. From the repository root, run `pnpm run dev:oauth` and open
    `http://localhost:8787`.
 2. Select **Sign in with Google**, complete the Google prompt with an `@aischennai.org` account,
    and confirm the hub loads. Reload the page: the signed-in session must remain available.
 3. Select **Log out**, reload, and confirm the Google sign-in gate is displayed again.
 4. In a private browser window, try a non-AISC Google account. It must be rejected and must not
    load the hub.
-5. Confirm the sign-in screen has no owner/member selector or local-password fallback. Roles are
-   deliberately unchanged in this PR and are migrated in PR-15.
+5. Confirm the sign-in screen has no owner/member selector or local-password fallback. Roles are enforced by the server.
 6. Stop the local processes with `Ctrl+C`. Do not enter test fixtures or production credentials
    into source files.
 

@@ -1,5 +1,5 @@
 import { access, copyFile, cp, mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 
 const repositoryRoot = resolve(import.meta.dirname, "..");
 const sourceApps = [
@@ -9,7 +9,7 @@ const sourceApps = [
   ["planner-timer", "timer"],
   ["planner-assignments", "assignments"],
 ];
-const destinationRoot = resolve(repositoryRoot, "apps/hub/public/microapps");
+const destinationRoot = resolve(process.env.HUB_PUBLIC_DIR || resolve(repositoryRoot, "apps/hub/public"), "microapps");
 // Apps that draw a Recess surface ship a `recess-tokens.css` that imports the shared tokens by a
 // repository-relative path. That path does not exist once the app is staged, so the staged copy
 // is replaced with the token file itself.
@@ -22,7 +22,10 @@ for (const [sourceName, routeName] of sourceApps) {
   await mkdir(destination, { recursive: true });
   await cp(source, destination, {
     recursive: true,
-    filter: (entry) => !entry.includes("/node_modules") && !entry.includes("/.turbo") && !entry.includes("/dist"),
+    filter: (entry) => {
+      const name = basename(entry);
+      return !["node_modules", ".turbo", "dist", ".env"].includes(name) && !name.startsWith(".env.");
+    },
   });
   if (await exists(resolve(source, "recess-tokens.css"))) {
     await copyFile(recessTokens, resolve(destination, "recess-tokens.css"));

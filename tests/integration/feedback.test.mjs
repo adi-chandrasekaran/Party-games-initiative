@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import http from "node:http";
 
-process.env.DATABASE_URL = "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
+process.env.DATABASE_URL ||= "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
 process.env.GOOGLE_CLIENT_ID = "fixture-client";
 const { createHubApiServer, setGoogleVerifierForTests } = await import("../../apps/hub/server.js");
 const { readPostgresStore } = await import("../../apps/hub/postgres-store.js");

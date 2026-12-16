@@ -3,9 +3,12 @@ node_modules/
 .turbo/
 package-lock.json
 dist/
+apps/hub/dist-local-preview/
+apps/hub/dist-google-oauth/
 .DS_Store
 .env
-.env.local
+.env.*
+!.env.example
 *.log
 playwright-report/
 test-results/

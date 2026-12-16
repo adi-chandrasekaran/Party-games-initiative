@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import http from "node:http";
 
-process.env.DATABASE_URL = "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
+process.env.DATABASE_URL ||= "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
 process.env.GOOGLE_CLIENT_ID = "fixture-client";
 const { createHubApiServer, setGoogleVerifierForTests, setSessionTtlForTests, setSupabaseVerifierForTests, resetAuthRateLimitForTests } = await import("../../apps/hub/server.js");
 
@@ -159,6 +159,42 @@ test("local preview session is available only with the explicit local-only serve
     else process.env.NODE_ENV = previousNodeEnv;
     await new Promise((resolve) => productionServer.close(resolve));
   }
+});
+
+test("dedicated preview enters locally and uses a separate session cookie", async (t) => {
+  const flags = ["FORGE_LOCAL_PREVIEW", "FORGE_PREVIEW_AUTO_ENTRY", "ALLOW_LEGACY_PASSWORD_AUTH"];
+  const previous = flags.map((name) => process.env[name]);
+  t.after(() => {
+    for (const [index, name] of flags.entries()) {
+      if (previous[index] === undefined) delete process.env[name];
+      else process.env[name] = previous[index];
+    }
+  });
+  process.env.FORGE_LOCAL_PREVIEW = "true";
+  process.env.FORGE_PREVIEW_AUTO_ENTRY = "true";
+  process.env.ALLOW_LEGACY_PASSWORD_AUTH = "false";
+  const server = createHubApiServer();
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const redirected = await globalThis.fetch(`${url}/?workspace=arcade`, { redirect: "manual" });
+  assert.equal(redirected.status, 302);
+  assert.equal(redirected.headers.get("location"), "/?workspace=arcade&dev-auth=1");
+  assert.equal((await globalThis.fetch(`${url}/?dev-auth=1`, { redirect: "manual" })).status, 404);
+
+  const preview = await request(server, "/api/dev/preview-session", {});
+  assert.equal(preview.status, 200);
+  const cookie = String(preview.headers["set-cookie"]).split(";")[0];
+  assert.match(cookie, /^forge_local_preview_session=/);
+  assert.equal((await get(server, "/api/bootstrap", { Cookie: cookie })).payload.user.id, "local-forge-preview");
+
+  process.env.FORGE_LOCAL_PREVIEW = "false";
+  const oauth = await globalThis.fetch(`${url}/?workspace=arcade&dev-auth=1`, { redirect: "manual" });
+  assert.equal(oauth.status, 404);
+  assert.equal((await request(server, "/api/dev/preview-session", {})).status, 404);
+  assert.equal((await get(server, "/api/bootstrap", { Cookie: cookie })).payload.user, null);
+  assert.equal((await request(server, "/api/login", {})).status, 403);
 });
 
 test("RBAC requires an authenticated admin session instead of a browser admin code", async () => {

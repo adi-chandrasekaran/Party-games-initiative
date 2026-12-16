@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import http from "node:http";
-process.env.DATABASE_URL = "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
+process.env.DATABASE_URL ||= "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
 import { createHubApiServer } from "../../apps/hub/server.js";
 
 async function request(server, pathname, options = {}) {

@@ -5,86 +5,33 @@ club and class applications.
 
 ## Contributor orientation
 
-Every contributor and coding agent must begin with:
+Every contributor starts with [AGENTS.md](AGENTS.md), the [documentation index](docs/README.md),
+and the [roadmap](docs/roadmap/README.md).
 
-1. [`AGENTS.md`](AGENTS.md)
-2. [`docs/README.md`](docs/README.md)
-3. [`docs/roadmap/README.md`](docs/roadmap/README.md)
+## Local development
 
-The repository documentation is the project memory. Work must not rely on context from earlier
-chat sessions.
+Use Node 22 and the pinned pnpm version. Install dependencies with `pnpm install --frozen-lockfile`
+and prepare a local PostgreSQL instance.
 
-## Refactor status
+| Command | Browser origin | Use |
+| --- | --- | --- |
+| `pnpm run dev:oauth` | `http://localhost:8787` | Google sign-in through Supabase with a verified AISC account |
+| `pnpm run dev:preview` | `http://127.0.0.1:8788` | Recess UI, game, and planner development with a local preview session |
 
-The current application is a legacy multi-process implementation. It is being migrated through
-the self-contained PR milestones in the roadmap to a TypeScript monorepo with one web shell,
-micro-app packages, and one modular platform server.
+See the [local development guide](docs/development/local-development.md) for database creation,
+environment values, and Supabase redirect setup.
 
-Development is local-first. Production deployment work is intentionally deferred until the
-local refactor and automated regression suite are complete.
+## Project layout
 
-## Current product areas
+- `apps/hub` contains the Recess shell, the legacy Figma shell, and the shared API handlers.
+- `apps/platform-server` serves the hub, game assets, API, and multiplayer namespaces.
+- The other packages in `apps` contain the standalone Arcade and Planner micro-apps.
+- `packages` contains shared contracts, app registration, and design tokens.
+- `tests` contains the unit, integration, and Playwright suites. Run `pnpm run quality` against
+  a disposable database for the full gate.
 
-The hub now has two tabs:
+## Repository handoff
 
-- AISC Arcade
-- AISC Planner
-
-The target arcade catalog contains six games:
-
-- Imposter
-- Quiz Shooter
-- Build A Beast
-- Flashcards
-- Quiz Bowl
-- Word Match
-
-The planner shows four clickable app cards:
-
-- Habit Tracker
-- To-do Board
-- Timer
-- Assignments
-
-The current apps live in separate folders under `apps/`. The roadmap will convert these into
-workspace-managed micro-app packages without changing their behavior.
-
-## Folder structure
-
-```txt
-party-games/
-  apps/
-    hub/              Main Party Games launcher
-    imposter/         Put your Imposter game here
-    quiz-shooter/     Put your Quiz Shooter game here
-    build-a-beast/    Put your Build A Beast game here
-    planner-habit/    Habit tracker app
-    planner-todo/     To-do board app
-    planner-timer/    Timer app
-    planner-assignments/ Assignment tracker app
-  docs/
-  scripts/
-  package.json
-```
-
-## Local startup
-
-```bash
-corepack enable
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-`pnpm dev` builds the hub and starts the platform server. Open the printed platform URL (port
-`8787` by default); every launcher, API route, and realtime namespace uses that single origin.
-
-## Legacy migration notes
-
-Read:
-
-```txt
-docs/COPY_YOUR_GAMES.md
-```
-
-That file documents the previous copy-based workflow and is retained only for historical
-context. Do not copy games from another repository during roadmap work.
+Follow [PR-36 and PR-37 in the roadmap](docs/roadmap/README.md#repository-handoff).
+After the import PR merges, open future changes in
+[aischennai/aisc-forge](https://github.com/aischennai/aisc-forge).

@@ -158,8 +158,8 @@ list.
 
 ## Design and Accessibility
 
-- Shell styling follows the pinned Figma prototype documented in
-  [`docs/design/figma-reference.md`](../design/figma-reference.md).
+- The default shell follows the [Recess design reference](../design/recess-reference.md). The
+  [pinned Figma prototype](../design/figma-reference.md) describes the legacy shell.
 - Light and dark modes maintain readable semantic colors.
 - Primary pages scroll when content exceeds the viewport.
 - Navigation, theme control, and profile control remain accessible across all shell tabs.
