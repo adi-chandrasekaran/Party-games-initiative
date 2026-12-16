@@ -33,20 +33,20 @@ human-approved PR.
 | PR-14 | Supabase Google Workspace authentication | Complete | `feat/pr-14-supabase-auth` |
 | PR-15 | Server-enforced role-based access control | Complete | `feat/pr-15-rbac` |
 | PR-16 | Fly.io deployment preparation | Complete | `feat/pr-16-fly-deployment` |
-| PR-19 | Local authenticated Forge preview | In review | `feat/pr-19-local-forge-preview` |
-| PR-20 | Preview-only Figma visual foundation | In review | `feat/pr-20-preview-figma-shell` |
-| PR-21 | Preview-only Arcade Figma parity | In review | `feat/pr-21-preview-arcade-parity` |
-| PR-22 | Preview-only Planner Figma parity | In review | `feat/pr-22-preview-planner-parity` |
-| PR-23 | Preview-only remaining pages and regression gate | In review | `feat/pr-23-preview-forge-regression` |
-| PR-24 | Preview-only Figma shell rebuild | In review | `feat/pr-24-preview-shell-rebuild` |
-| PR-25 | Preview-only Arcade Figma card parity | In review | `feat/pr-25-preview-arcade-parity` |
-| PR-26 | Preview-only launcher card touch-ups | In review | `feat/pr-26-preview-card-touchups` |
-| PR-27 | Preview-only light-mode correction | In review | `feat/pr-27-preview-light-mode` |
-| PR-28 | Preview-only layout polish | In review | `feat/pr-28-preview-layout-polish` |
-| PR-29 | Preview-only game back-link cleanup | In review | `feat/pr-29-preview-game-back-links` |
-| PR-30 | Preview-only deck library scoping | In review | `feat/pr-30-preview-deck-scoping` |
-| PR-31 | Preview-only request feedback submission | In review | `feat/pr-31-preview-feedback-submission` |
-| PR-32 | Preview-only owner administration dashboard | In review | `feat/pr-32-preview-admin-panel` |
+| PR-19 | Local authenticated Forge preview | Complete | `feat/pr-19-local-forge-preview` |
+| PR-20 | Preview-only Figma visual foundation | Complete | `feat/pr-20-preview-figma-shell` |
+| PR-21 | Preview-only Arcade Figma parity | Complete | `feat/pr-21-preview-arcade-parity` |
+| PR-22 | Preview-only Planner Figma parity | Complete | `feat/pr-22-preview-planner-parity` |
+| PR-23 | Preview-only remaining pages and regression gate | Complete | `feat/pr-23-preview-forge-regression` |
+| PR-24 | Preview-only Figma shell rebuild | Complete | `feat/pr-24-preview-shell-rebuild` |
+| PR-25 | Preview-only Arcade Figma card parity | Complete | `feat/pr-25-preview-arcade-parity` |
+| PR-26 | Preview-only launcher card touch-ups | Complete | `feat/pr-26-preview-card-touchups` |
+| PR-27 | Preview-only light-mode correction | Complete | `feat/pr-27-preview-light-mode` |
+| PR-28 | Preview-only layout polish | Complete | `feat/pr-28-preview-layout-polish` |
+| PR-29 | Preview-only game back-link cleanup | Complete | `feat/pr-29-preview-game-back-links` |
+| PR-30 | Preview-only deck library scoping | Complete | `feat/pr-30-preview-deck-scoping` |
+| PR-31 | Preview-only request feedback submission | Complete | `feat/pr-31-preview-feedback-submission` |
+| PR-32 | Preview-only owner administration dashboard | Complete | `feat/pr-32-preview-admin-panel` |
 | PR-33 | Authenticated Figma shell promotion | Complete | `feat/pr-33-authenticated-figma-shell` |
 | PR-34 | Recess shell redesign | Merged; follow-up required | `feat/pr-34-recess-shell` |
 | PR-35 | Recess Arcade game surfaces | Merged; follow-up required | `feat/pr-35-recess-games` |
@@ -55,7 +55,7 @@ human-approved PR.
 
 | ID | Milestone | Status | Required branch |
 |---|---|---|---|
-| PR-36 | Prepare the source repository for AISC handoff | In progress | `feat/pr-36-repository-handoff` |
+| PR-36 | Prepare the source repository for AISC handoff | In review | `feat/pr-36-repository-handoff` |
 | PR-37 | Import Forge into the AISC repository | Planned | `feat/pr-37-aisc-forge-import` |
 
 ### PR-36: Source Repository Handoff
@@ -63,11 +63,18 @@ human-approved PR.
 **Scope.** Preserve the Recess shell and game surfaces from source `main`. Finish the separate
 local Google OAuth and UI/game preview commands and reconcile the contributor documentation
 against the merged source. Source commit `45f800e` contains the PR-33, PR-34, and PR-35 merges
-via `7000ac5`, `9618bea`, and `45f800e` respectively. This roadmap previously listed
-all three as active. The architecture summary described the
+via `7000ac5`, `9618bea`, and `45f800e` respectively. The PR-33 merge also contains the
+PR-19 through PR-32 branch commits. This roadmap previously listed those milestones as active.
+The architecture summary described the
 pre-PR-13 multiprocess runtime, but the current build serves the hub, staged games, API, and
 realtime on the platform server. The original feature catalog footer still called Figma the
 canonical shell, while ADR-0008 and the hub select Recess by default.
+
+The source CI run [48236792666](https://github.com/adi-chandrasekaran/Party-games-initiative/actions/runs/48236792666)
+fails four Recess game screenshots on the unpinned Ubuntu image. The pinned Playwright image
+exposes a separate mismatch in the deck-game labels and the masked narrow profile cards.
+PR-36 standardizes the visual test image and uses a fixed profile fixture before reviewing
+the affected screenshots.
 
 **Excluded.** New app behavior, UI redesign, production deployment, managed-service or
 database-data migration, and unpublished work from other branches or checkouts.
@@ -76,6 +83,13 @@ database-data migration, and unpublished work from other branches or checkouts.
 OAuth at its existing localhost origin, and verify that preview is loopback-only with its own
 build, data, and session. Check all ten launchers and the affected legacy visual baselines.
 Record any outstanding checks for reviewers.
+
+**Evidence.** The full pinned-image `CI=1 pnpm run quality` run passed workspace checks, lint,
+type-check, builds, 52 unit tests, 19 root integration tests, package integration tests, and
+all 81 Playwright tests against disposable PostgreSQL. A separate Chromium run opened all ten
+launchers in preview, checked the distinct preview cookie, and confirmed the Google flow's
+`http://localhost:8787` redirect with a test Supabase endpoint. A live AISC Google sign-in
+requires an approved account and provider configuration.
 
 **Rollback.** Revert the cleanup commits on the source repository. Existing repositories,
 database records, and Google/Supabase settings require no rollback.

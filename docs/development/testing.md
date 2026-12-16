@@ -45,8 +45,10 @@ Figma shell work requires Playwright screenshots for:
 - Forge Home, Profile, Arcade, Planner, Clubs, Classes, and Requests.
 - Empty, loading, error, and populated states where visually distinct.
 
-Visual snapshots must be reviewed intentionally. Do not blindly update snapshots to hide a
-regression.
+Visual snapshots must be reviewed intentionally. The required Linux screenshots run on x86-64
+in the pinned Playwright image from [the quality workflow](../../.github/workflows/quality.yml).
+Use the same image for reproduction because system fonts and Chromium rendering vary by platform.
+GitHub Actions retains the Playwright results when the suite fails.
 
 ### Accessibility Tests
 

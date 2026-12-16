@@ -9,6 +9,9 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    container:
+      # Keep Chromium and its system fonts fixed for the checked-in screenshots.
+      image: mcr.microsoft.com/playwright:v1.55.0-noble@sha256:b27e719ecbfef153e13fd24e8341736733bf2658b229677eb21ff57ff5d7fb29
     services:
       postgres:
         image: postgres:16-alpine
@@ -16,13 +19,12 @@ jobs:
           POSTGRES_USER: forge
           POSTGRES_PASSWORD: forge-local-password
           POSTGRES_DB: forge
-        ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U forge -d forge"
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       CI: "1"
-      DATABASE_URL: postgresql://forge:forge-local-password@127.0.0.1:5432/forge
+      DATABASE_URL: postgresql://forge:forge-local-password@postgres:5432/forge
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -33,5 +35,12 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run quality
+      - name: Upload Playwright results on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
