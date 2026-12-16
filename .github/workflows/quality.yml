@@ -35,7 +35,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run quality
+      - name: Run quality checks
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          pnpm run quality
       - name: Upload Playwright results on failure
         if: failure()
         uses: actions/upload-artifact@v4
