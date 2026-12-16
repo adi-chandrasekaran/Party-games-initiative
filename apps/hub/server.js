@@ -16,7 +16,7 @@ import {
   updateHostAssignments,
   syncPlatformDefaults,
 } from "./platform-data.js";
-import { postgresStoreHealthcheck, readPostgresStore, writePostgresStore } from "./postgres-store.js";
+import { postgresStoreHealthcheck, readPostgresStore, updatePostgresStore, writePostgresStore } from "./postgres-store.js";
 import { createGoogleVerifier } from "./google-verifier.js";
 import { createSupabaseTokenVerifier, supabaseAuthConfigured } from "./supabase-auth.js";
 import { deckForGame, deckSummary, extractDeckItems, validatePdfDeck } from "./deck-pipeline.js";
@@ -28,6 +28,7 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || "";
 const PORT = Number(process.env.PLATFORM_SERVER_PORT || process.env.PORT || 8787);
 const COOKIE_NAME = "party_games_session";
 const SCHOOL_DOMAIN = "@aischennai.org";
+const LOCAL_PREVIEW_NAME = "Local Forge Preview";
 const LOCAL_PREVIEW_EMAIL = "local-preview@aischennai.org";
 const LOCAL_PREVIEW_USER_ID = "local-forge-preview";
 const AUTH_RATE_LIMIT_WINDOW_MS = 60_000;
@@ -90,14 +91,17 @@ const defaultStore = {
   },
 };
 
-async function readStore() {
-  const store = await readPostgresStore(defaultStore);
+function normalizeStore(store) {
   store.feedback = Array.isArray(store.feedback) ? store.feedback : [];
   store.adminPlanning = store.adminPlanning && typeof store.adminPlanning === "object" ? store.adminPlanning : {};
   store.adminPlanning.notes = Array.isArray(store.adminPlanning.notes) ? store.adminPlanning.notes : [];
   store.adminPlanning.todos = Array.isArray(store.adminPlanning.todos) ? store.adminPlanning.todos : [];
   store.communitySpaces = Array.isArray(store.communitySpaces) ? store.communitySpaces : defaultStore.communitySpaces;
   return store;
+}
+
+async function readStore() {
+  return normalizeStore(await readPostgresStore(defaultStore));
 }
 
 async function writeStore(store) {
@@ -596,32 +600,30 @@ async function handleSupabaseAuth(req, res) {
 async function handleLocalPreviewSession(req, res) {
   if (!localPreviewEnabled()) return sendJsonError(res, 404, "Not found");
 
-  const store = await readStore();
-  const existing = store.users.find((entry) => entry.id === LOCAL_PREVIEW_USER_ID || normalizeEmail(entry.email) === LOCAL_PREVIEW_EMAIL);
-  const user = existing || {
-    id: LOCAL_PREVIEW_USER_ID,
-    username: "local-preview",
-    createdAt: new Date().toISOString(),
-  };
-
-  user.name = "Local Forge Preview";
-  user.username = "local-preview";
-  user.email = LOCAL_PREVIEW_EMAIL;
-  user.avatar = "";
-  user.role = "admin";
-  user.authProvider = "local-preview";
-  if (!existing) store.users.push(user);
-
   await addOrUpdateUser({
     id: LOCAL_PREVIEW_USER_ID,
-    name: user.name,
+    name: LOCAL_PREVIEW_NAME,
     emailOrUsername: LOCAL_PREVIEW_EMAIL,
     role: "admin",
     hostGameIds: [],
   });
 
-  const sessionId = createSession(store, user.id);
-  await writeStore(store);
+  // The browser can initialize more than one preview session before receiving its first cookie.
+  const { store, user, sessionId } = await updatePostgresStore(defaultStore, (currentStore) => {
+    const store = normalizeStore(currentStore);
+    const existing = store.users.find((entry) => entry.id === LOCAL_PREVIEW_USER_ID || normalizeEmail(entry.email) === LOCAL_PREVIEW_EMAIL);
+    const user = existing || { id: LOCAL_PREVIEW_USER_ID, createdAt: new Date().toISOString() };
+
+    user.name = LOCAL_PREVIEW_NAME;
+    user.username = "local-preview";
+    user.email = LOCAL_PREVIEW_EMAIL;
+    user.avatar = "";
+    user.role = "admin";
+    user.authProvider = "local-preview";
+    if (!existing) store.users.push(user);
+
+    return { store, user, sessionId: createSession(store, user.id) };
+  });
   setCookie(res, sessionCookieName(), sessionId);
   json(res, 200, await bootstrapPayload(store, user));
 }

@@ -183,11 +183,21 @@ test("dedicated preview enters locally and uses a separate session cookie", asyn
   assert.equal(redirected.headers.get("location"), "/?workspace=arcade&dev-auth=1");
   assert.equal((await globalThis.fetch(`${url}/?dev-auth=1`, { redirect: "manual" })).status, 404);
 
-  const preview = await request(server, "/api/dev/preview-session", {});
-  assert.equal(preview.status, 200);
-  const cookie = String(preview.headers["set-cookie"]).split(";")[0];
-  assert.match(cookie, /^forge_local_preview_session=/);
-  assert.equal((await get(server, "/api/bootstrap", { Cookie: cookie })).payload.user.id, "local-forge-preview");
+  const previews = await Promise.all([
+    request(server, "/api/dev/preview-session", {}),
+    request(server, "/api/dev/preview-session", {}),
+  ]);
+  const cookies = previews.map((preview) => {
+    assert.equal(preview.status, 200);
+    const cookie = String(preview.headers["set-cookie"]).split(";")[0];
+    assert.match(cookie, /^forge_local_preview_session=/);
+    return cookie;
+  });
+  assert.equal(new Set(cookies).size, cookies.length);
+  for (const cookie of cookies) {
+    assert.equal((await get(server, "/api/bootstrap", { Cookie: cookie })).payload.user?.id, "local-forge-preview");
+  }
+  const [cookie] = cookies;
 
   process.env.FORGE_LOCAL_PREVIEW = "false";
   const oauth = await globalThis.fetch(`${url}/?workspace=arcade&dev-auth=1`, { redirect: "manual" });
