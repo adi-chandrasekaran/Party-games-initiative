@@ -80,7 +80,10 @@ also exposed concurrent preview session requests replacing each other's stored s
 covers concurrent preview initialization with an integration regression.
 The [school CI run](https://github.com/aischennai/aisc-forge/actions/runs/49740856192) also
 showed subpixel text antialiasing in the Build A Beast native select in both themes. The
-Recess game visual suite uses grayscale Chromium text rendering for consistent comparisons.
+Recess game visual suite uses grayscale Chromium text rendering and stable layout for native
+select labels during screenshots. The selected values remain part of the visual comparison.
+The Quiz Shooter launcher test also waits for the player's profile name to finish loading
+before editing the field, avoiding a race with automatic form population.
 
 **Excluded.** New app behavior, UI redesign, production deployment, managed-service or
 database-data migration, and unpublished work from other branches or checkouts.

@@ -1,0 +1,5 @@
+/* Render native select labels through CSS for reproducible screenshots across Chromium hosts. */
+select {
+  appearance: base-select !important;
+  align-items: center;
+}
