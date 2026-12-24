@@ -76,7 +76,7 @@ the same family.
 
 - **Ground and panels:** the page is `--rx-ground`; setup forms, lobbies, and result panels are
   `--rx-surface` blocks with a 24 px radius. No gradients, glows, glass blur, or text shadows.
-- **Group colour:** games you host or join with friends (Imposter)
+- **Group colour:** games you host or join with friends (Imposter, Crossword)
   use cobalt for their main action and highlighted surfaces. Deck study games (Flashcards, Quiz
   Bowl, Word Match) use yellow for the surface being studied, with an ink pill as the action.
   This matches the launcher tiles that open them.

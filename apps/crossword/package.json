@@ -1,0 +1,9 @@
+{
+  "name": "@forge/crossword",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "latest",
+    "@forge/contracts": "workspace:*"
+  }
+}

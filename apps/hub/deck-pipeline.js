@@ -14,9 +14,11 @@ export function validatePdfDeck({ title, fileName, decoded }) {
 export function extractDeckItems(text) {
   const lines = String(text || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   const items = [];
-  for (let index = 0; index < lines.length; index += 2) {
-    const [term, inlineDefinition] = lines[index].split(/\s[-–:]\s/, 2);
-    const definition = inlineDefinition || lines[index + 1] || term;
+  for (let index = 0; index < lines.length; index += 1) {
+    const separator = lines[index].match(/\s[-–]\s|\s*:\s*/);
+    const term = separator ? lines[index].slice(0, separator.index).trim() : lines[index];
+    const inlineDefinition = separator && lines[index].slice(separator.index + separator[0].length).trim();
+    const definition = inlineDefinition || lines[++index] || term;
     if (term) items.push({ id: `item-${items.length + 1}`, term: term.slice(0, 240), definition: definition.slice(0, 800) });
   }
   return items.slice(0, 200);

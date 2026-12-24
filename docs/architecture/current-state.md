@@ -8,7 +8,7 @@ TypeScript platform server serves the built hub, all staged micro-app assets, HT
 Socket.IO namespaces from one origin per running instance.
 
 The hub is a React/Vite application and still contains shared HTTP handlers in
-`apps/hub/server.js`. The app registry provides routes and capabilities for four Arcade games and
+`apps/hub/server.js`. The app registry provides routes and capabilities for five Arcade games and
 four Planner tools. Some apps are rendered by the hub and others load in same-origin frames.
 Recess is the default shell after sign-in. The Figma shell remains available at `?shell=figma`.
 
@@ -17,7 +17,7 @@ Recess is the default shell after sign-in. The Figma shell remains available at 
 Supabase validates Google identities for verified `@aischennai.org` accounts. Forge exchanges
 the verified identity for an HttpOnly session used by HTTP and realtime. The platform enforces
 the admin, teacher, and student roles. PostgreSQL backs the hub, platform registry, and
-realtime room storage. The Fly configuration prepared by PR-16 uses a single platform instance.
+realtime room storage. Crossword uses authenticated HTTP requests for room updates. The Fly configuration prepared by PR-16 uses a single platform instance.
 
 For local development, the preview and OAuth runs serve the same app code using separate
 loopback origins, builds, and PostgreSQL databases. The dedicated preview changes the session

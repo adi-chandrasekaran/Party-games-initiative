@@ -140,14 +140,14 @@ test("a chosen theme survives a reload", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-forge-theme", "dark");
 });
 
-test("Arcade groups its four games and Planner lists its four tools", async ({ page }) => {
+test("Arcade groups its five games and Planner lists its four tools", async ({ page }) => {
   await signUpIntoRecess(page);
 
   const together = page.locator(".rx-section").filter({ has: page.getByRole("heading", { name: "Play together" }) });
   const solo = page.locator(".rx-section").filter({ has: page.getByRole("heading", { name: "Study with a deck" }) });
-  await expect(together.locator(".rx-tile")).toHaveText([/^Imposter/]);
+  await expect(together.locator(".rx-tile")).toHaveText([/^Imposter/, /^Crossword/]);
   await expect(solo.locator(".rx-tile")).toHaveText([/^Flashcards/, /^Quiz Bowl/, /^Word Match/]);
-  await expect(page.locator(".rx-tile")).toHaveCount(4);
+  await expect(page.locator(".rx-tile")).toHaveCount(5);
   // PR-30: the launcher never shows a global deck selection.
   await expect(page.locator(".selectedDeckBanner")).toHaveCount(0);
 

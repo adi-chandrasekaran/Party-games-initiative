@@ -68,7 +68,7 @@ retired games. The current registry is the source for available games.
 | ID | Milestone | Status | Required branch |
 |---|---|---|---|
 | PR-38 | Retire Quiz Shooter and Build A Beast | In review | `feat/pr-38-retire-games` |
-| PR-39 | Competitive Crossword | Planned | `feat/pr-39-crossword` |
+| PR-39 | Competitive Crossword | In review | `feat/pr-39-crossword` |
 | PR-40 | Classroom Jeopardy | Planned | `feat/pr-40-jeopardy` |
 
 ### PR-38
@@ -85,6 +85,10 @@ including 78 browser tests and regression checks for retired routes and persiste
 Add a deck-based individual crossword race with authenticated rooms, private entries, timed or
 manual closure and shared results. Test layout, scoring, host authorization, reconnect, privacy,
 expiry and multi-browser play. Revert to PR-38 to retire the route and let rooms expire.
+
+Evidence. Workspace, lint, type-check, build, 54 unit tests and 22 integration tests passed.
+Playwright covers the host and two participants, a reload, isolated drafts and final standings.
+The 83 browser tests include light and dark screenshots at both supported widths.
 
 ### PR-40
 

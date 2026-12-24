@@ -45,12 +45,12 @@ test("every registered app keeps a non-empty launcher title after formatting", (
   }
 });
 
-test("the Arcade launcher lists all four games exactly once across its two groups", () => {
+test("the Arcade launcher lists all five games exactly once across its two groups", () => {
   const arcade = listLauncherCards("arcade");
   const groups = groupArcadeApps(arcade);
 
   assert.deepEqual(groups.map((group) => group.id), ["together", "solo"]);
-  assert.deepEqual(groups[0].apps.map((app) => app.id), ["imposter"]);
+  assert.deepEqual(groups[0].apps.map((app) => app.id), ["imposter", "crossword"]);
   assert.deepEqual(groups[1].apps.map((app) => app.id), ["flashcards", "quiz-bowl", "word-match"]);
   assert.equal(groups.flatMap((group) => group.apps).length, arcade.length);
 });

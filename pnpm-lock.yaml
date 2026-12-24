@@ -36,6 +36,15 @@ importers:
         specifier: latest
         version: 8.4.5(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.16)
 
+  apps/crossword:
+    dependencies:
+      '@forge/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      react:
+        specifier: latest
+        version: 19.3.1
+
   apps/hub:
     dependencies:
       '@forge/app-registry':

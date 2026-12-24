@@ -19,4 +19,5 @@ export interface AppManifest {
   apiContracts: readonly string[];
   realtimeContract?: string;
   sameOriginEntry?: string;
+  clientEntry?: string;
 }

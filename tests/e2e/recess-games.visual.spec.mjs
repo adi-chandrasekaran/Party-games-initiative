@@ -40,6 +40,8 @@ async function openArcade(page, theme, { fixedOrder = false } = {}) {
 
 async function openGame(page, title) {
   await page.locator(".rx-tile").filter({ hasText: title }).click();
+  // A launcher can leave the pointer resting on a different control after navigation.
+  await page.mouse.move(0, 0);
 }
 
 async function chooseDeck(page) {

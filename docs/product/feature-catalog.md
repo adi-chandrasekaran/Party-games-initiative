@@ -43,21 +43,21 @@ touches an area.
 
 ## Arcade
 
-The arcade contains four functioning games:
+The arcade contains five functioning games:
 
 1. Imposter
-2. Flashcards
-3. Quiz Bowl
-4. Word Match
+2. Crossword
+3. Flashcards
+4. Quiz Bowl
+5. Word Match
 
 Arcade workspace utilities include statistics, chats, and decks, shown as tabs beside the game
 list. Public games can be hosted or joined by any authenticated AISC member using their existing
-Forge identity. The launcher lists hosted games (Imposter) separately from deck study games (Flashcards, Quiz Bowl, Word Match).
+Forge identity. The launcher lists hosted games (Imposter, Crossword) separately from deck study games (Flashcards, Quiz Bowl, Word Match).
 
-In the Recess shell all four games are drawn on Recess game surfaces and follow the shell's light
+In the Recess shell all five games are drawn on Recess game surfaces and follow the shell's light
 or dark theme, including while a game is open. A running game shows a "Back to Arcade" control
-and, where the game uses decks, a deck picker for that game only. Their rules, rooms, and scoring
-are unchanged, and the legacy shell at `?shell=figma` shows each game as it was.
+and, where the game uses decks, a deck picker for that game only. The legacy shell at `?shell=figma` also launches these games.
 
 ### Imposter
 
@@ -67,6 +67,19 @@ are unchanged, and the legacy shell at `?shell=figma` shows each game as it was.
 - Supports selecting an already uploaded deck without re-uploading it.
 - Selects one hidden random word from a chosen deck for a game.
 - Preserves the chosen deck when returning to setup as required by the game flow.
+
+### Crossword
+
+A host pastes one term and definition per line separated by a colon, or selects a shared
+deck. The board supports 2–40 distinct terms with 2–24 letters or digits each. Spaces,
+apostrophes, periods and hyphens are ignored. The generator uses crossings where possible
+and places isolated words on separate rows. Up to 100 players join with a six-digit code.
+The host can set a timer up to two hours or end the game manually. A room expires in 24 hours.
+
+Only the student's own letters are visible during play. A submitted puzzle is locked.
+The host sees who has finished. When the timer expires, the host ends the game or all players
+submit, the scoreboard ranks correct cells first and elapsed time second. Open drafts are
+scored at closing time. Reopen the game with the same identity and room code to reconnect.
 
 ### Flashcards, Quiz Bowl, and Word Match
 

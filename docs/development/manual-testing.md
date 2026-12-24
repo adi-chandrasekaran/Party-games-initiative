@@ -33,7 +33,7 @@ expired credentials, and logged-out sessions are rejected.
 
 ## Arcade launchers
 
-Use the local preview. Launch Imposter, Flashcards, Quiz Bowl and Word Match in both shells.
+Use the local preview. Launch Imposter, Crossword, Flashcards, Quiz Bowl and Word Match in both shells.
 Check that each game returns to Arcade. Verify the four Planner tools through their shell routes.
 
 ## PR-04 Figma shell

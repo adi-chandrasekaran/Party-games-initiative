@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import AdminPage from "./AdminPage";
 import { shouldEnableFigmaShell } from "./authenticated-shell";
@@ -8,6 +8,11 @@ import RecessAdmin from "./recess/RecessAdmin";
 import RecessShell from "./recess/RecessShell";
 import { resolveInitialTheme, resolveShellSkin } from "./recess/shell-skin";
 import "./index.css";
+
+const clientEntries = import.meta.glob("../../*/client.jsx");
+const embeddedGames = Object.fromEntries(ARCADE_APPS.filter(app => app.clientEntry).map(app => [
+  app.id, lazy(clientEntries["../../" + app.clientEntry + "/client.jsx"]),
+]));
 
 const NAV_ITEMS = [
   { id: "profile", label: "Your profile", icon: "profile" },
@@ -169,6 +174,13 @@ function GameIcon({ type }) {
         <line x1="48" y1="68" x2="72" y2="70" stroke="#240044" strokeWidth="6" strokeLinecap="round" />
       </svg>
     );
+  }
+
+  if (type === "crossword") {
+    return <svg viewBox="0 0 120 120" className="svgIcon">
+      <path d="M45 12h30v32h32v32H75v32H45V76H13V44h32z" fill="#fff" stroke="#240044" strokeWidth="5"/>
+      <path d="M45 44h30v32H45z" fill="#ffc933" stroke="#240044" strokeWidth="5"/>
+    </svg>;
   }
 
   if (type === "habit") {
@@ -1496,7 +1508,7 @@ function ForgeShell({
 
   // Shared by both shells so a launcher behaves identically whichever one renders it.
   const launchArcadeItem = (item) => {
-    if (item.launchMode === "same-origin") return openSameOriginMicroapp(item);
+    if (item.launchMode === "same-origin" || item.clientEntry) return openSameOriginMicroapp(item);
     setActiveArcadeGame(item.id);
     return onRecordGamePlay?.(item.title);
   };
@@ -1528,6 +1540,15 @@ function ForgeShell({
   const renderWorkspaceContent = () => {
     if (activeMicroappId) {
       const app = [...arcadeGames, ...PLANNER_APPS].find((candidate) => candidate.id === activeMicroappId);
+      const Game = embeddedGames[app?.id];
+      if (Game) return (
+        <Suspense fallback={<p>Loading {app.title}…</p>}>
+          <Game onBack={closeSameOriginMicroapp} decks={decks}
+            selectedDeckId={selectedDeckIds[app.id] || ""}
+            onSelectDeck={id => onSelectDeckForApp(app.id, id)}
+            request={apiRequest} theme={theme} />
+        </Suspense>
+      );
       if (app?.launchMode === "same-origin") return (
         <SameOriginMicroapp
           app={app}
@@ -2872,7 +2893,7 @@ export default function App() {
     privateApps: { invites: [], memberships: [], all: [EMPTY_PRIVATE_APP], requestedIds: [] },
   });
   const directMicroapp = [...ARCADE_APPS, ...PLANNER_APPS]
-    .find((app) => app.launchMode === "same-origin" && app.canonicalRoute === window.location.pathname);
+    .find((app) => (app.launchMode === "same-origin" || app.clientEntry) && app.canonicalRoute === window.location.pathname);
   const [activeView, setActiveView] = useState(() => {
     if (directMicroapp) return directMicroapp.area;
     const params = new URLSearchParams(window.location.search);

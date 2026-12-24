@@ -10,6 +10,7 @@ const expectedPackages = [
   "packages/app-registry",
   "packages/design-tokens",
   "apps/hub",
+  "apps/crossword",
   "apps/imposter",
   "apps/planner-assignments",
   "apps/planner-habit",

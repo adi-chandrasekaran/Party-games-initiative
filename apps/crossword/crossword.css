@@ -1,0 +1,95 @@
+.cw {
+  color: var(--rx-ink, #18182e);
+  font: 16px/1.45 var(--rx-text, system-ui);
+  max-width: 1150px;
+  margin: 0 auto;
+  min-width: 0;
+  padding-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+.cw :is(h1,h2,h3) { font-family: var(--rx-display, system-ui); margin: 0; text-shadow: none; text-align: left; line-height: 1.15; }
+.cw h1 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -.045em; }
+.cw h2 { font-size: 26px; }
+.cw header, .cw-actions, .cw-progress { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cw header { margin-bottom: 24px; }
+.cw header strong { margin-left: auto; }
+.cw [data-code], .cw-clock { font-size: 24px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.cw button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 9px 19px;
+  border-radius: 24px;
+  border: 1px solid var(--rx-line-strong, #ddd);
+  color: inherit;
+  background: transparent;
+  transition: transform .18s;
+}
+.cw button:hover:not(:disabled) { transform: translateY(-2px); }
+.cw button:disabled { opacity: .55; cursor: default; }
+.cw .cw-primary, .cw .cw-join { background: #2b3fe0; color: white; border-color: transparent; }
+.cw .cw-join button { color: #14142b; background: white; }
+.cw .cw-join p { color: #e3e6ff; }
+.cw :is(input, select, textarea):not(.cw-cell input) {
+  width: 100%;
+  padding: 12px 15px;
+  color: var(--rx-ink, #14142b);
+  background: var(--rx-field, white);
+  border: 2px solid var(--rx-line-strong, #ccc);
+  font: inherit;
+  border-radius: 16px;
+}
+.cw textarea { resize: vertical; min-height: 190px; }
+.cw label { display: grid; gap: 6px; margin: 16px 0; font-weight: 700; }
+.cw p { font-size: 15px; color: var(--rx-muted, #55556b); }
+.cw [role=alert] { color: var(--rx-error, #b3261e); }
+.cw-setup, .cw-play { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.cw form, .cw-sheet, .cw-results, .cw-board, .cw-clues {
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 24px;
+  background: var(--rx-surface, #f3f3f8);
+  animation: cw-in .25s ease-out;
+}
+.cw-sheet, .cw-results { max-width: 800px; margin: auto; }
+.cw-sheet ul { list-style: none; margin: 22px 0; padding: 0; }
+.cw-sheet li { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rx-line); }
+.cw-actions { justify-content: flex-end; margin-top: 20px; }
+.cw-progress { margin: 0 0 15px; }
+.cw progress { flex: 1; accent-color: #2b3fe0; }
+.cw-clue { background: #2b3fe0; color: white; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.cw-clue b { display: block; color: #ffc933; }
+.cw-scroll { overflow: auto; max-height: 62vh; }
+.cw-grid {
+  --cell: clamp(34px, 3vw, 48px);
+  display: grid;
+  grid-auto-rows: var(--cell);
+  gap: 2px;
+  width: max-content;
+  margin: auto;
+  padding: 5px;
+}
+.cw-cell { position: relative; color: #14142b; border: 1px solid #b6b9ca; border-radius: 5px; }
+.cw-cell small { position: absolute; top: 0; left: 3px; font-size: 10px; pointer-events: none; }
+.cw-cell input { width: 100%; height: 100%; padding: 4px 0 0; background: transparent; border: 0; color: inherit; text-align: center; font: 800 21px var(--rx-display, system-ui); }
+.cw-cell input:focus { outline: 2px solid #2b3fe0; border-radius: 5px; }
+.cw-clues { max-height: 70vh; overflow: auto; }
+.cw-clues h2 { margin: 8px; }
+.cw-clues button { border: none; width: 100%; text-align: left; font-weight: 400; border-radius: 12px; padding: 10px; }
+.cw-clues button[aria-pressed=true] { background: #2b3fe0; color: white; }
+.cw-results h3 { background: #ffc933; color: #14142b; border-radius: 18px; padding: 24px; font-size: 28px; margin: 18px 0; }
+.cw table { width: 100%; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cw :is(td,th) { padding: 15px 4px; border-bottom: 1px solid var(--rx-line); }
+@keyframes cw-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 820px) {
+  .cw-setup, .cw-play { grid-template-columns: minmax(0, 1fr); }
+  .cw header { gap: 10px; }
+  .cw header h1 { order: -1; flex-basis: 100%; }
+  .cw-join { grid-row: 1; }
+  .cw header strong { margin-left: 0; }
+  .cw-grid { --cell: 38px; }
+  .cw-board { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw * { animation: none !important; transition: none !important; }
+}
