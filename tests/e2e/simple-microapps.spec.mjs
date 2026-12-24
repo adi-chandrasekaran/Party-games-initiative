@@ -17,7 +17,7 @@ async function openMicroapp(page, workspace, title) {
   return page.frameLocator(".sameOriginMicroappFrame");
 }
 
-test("Imposter starts a manual-word round under the shell origin", async ({ page }) => {
+test("Imposter starts a manual-word game under the shell origin", async ({ page }) => {
   const frame = await openMicroapp(page, "arcade", "Imposter");
   await frame.locator("#word").fill("Orbit");
   await frame.getByRole("button", { name: "Next" }).click();

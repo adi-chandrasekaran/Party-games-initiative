@@ -33,7 +33,6 @@ body {
 
 :root[data-forge-preview="figma"] .imposterSetupCard,
 :root[data-forge-preview="figma"] .playerPanel,
-:root[data-forge-preview="figma"] .roundPanel,
 :root[data-forge-preview="figma"] .resultPanel {
   border: 1px solid #30363d;
   border-radius: 16px;
@@ -151,7 +150,6 @@ body {
 
 .imposterSetupCard,
 .playerPanel,
-.roundPanel,
 .resultPanel {
   width: min(680px, 100%);
   margin: 0 auto;
@@ -499,7 +497,6 @@ h2 {
 /* Panels */
 :root[data-forge-shell="recess"] .imposterSetupCard,
 :root[data-forge-shell="recess"] .playerPanel,
-:root[data-forge-shell="recess"] .roundPanel,
 :root[data-forge-shell="recess"] .resultPanel {
   padding: 28px;
   border: 0;

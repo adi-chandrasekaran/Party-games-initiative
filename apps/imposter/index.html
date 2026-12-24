@@ -60,7 +60,7 @@
   <!-- 🔥 TOP BUTTONS -->
   <div class="topButtons">
     <button class="restartBtn" onclick="restartGame()">RESTART</button>
-    <button class="exitBtn" onclick="location.reload()">EXIT</button>
+    <button class="exitBtn" onclick="exitGame()">EXIT</button>
   </div>
 
   <!-- ================= SETUP ================= -->
@@ -160,7 +160,7 @@
     <button onclick="nextPlayer()">Next Player</button>
   </div>
 
-  <!-- ================= START ROUND ================= -->
+  <!-- ================= DISCUSSION ================= -->
   <div id="startScreen" class="screen center">
     <h1 id="starter"></h1>
     <p>Start describing!</p>
@@ -181,8 +181,8 @@
     <div id="resultText" class="resultBox"></div>
 
     <!-- 🔥 Continue only shows when JS allows -->
-    <button id="continueBtn" onclick="continueRound()">
-      CONTINUE ROUND
+    <button id="continueBtn" onclick="continueGame()">
+      Continue
     </button>
 
   </div>

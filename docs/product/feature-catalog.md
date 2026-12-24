@@ -68,7 +68,11 @@ are unchanged, and the legacy shell at `?shell=figma` shows each game as it was.
 - Supports easy, medium, and hard difficulty presets where content exists.
 - Supports selecting an already uploaded deck without re-uploading it.
 - Selects one hidden random word from a chosen deck for a game.
-- Preserves the chosen deck when returning to setup as required by the game flow.
+- Restart returns to word setup with the current source, selections and imposter count.
+  The entire roster remains available on the player screen, including eliminated players.
+  Manual removals persist across restarts. Exit clears the game and its deck selection.
+- The reveal screen shows only the player's name. Continue resumes play after a tie or
+  an elimination when the game is still active.
 
 ### Flashcards, Quiz Bowl, and Word Match
 

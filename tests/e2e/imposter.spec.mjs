@@ -91,3 +91,90 @@ test("Imposter rejects a blank word and impossible imposter counts", async ({ pa
   await expect(frame.locator("#playersScreen")).toBeVisible();
   await expect(frame.locator("#playersScreen [role=alert]")).toContainText("imposters");
 });
+
+test("Imposter restarts at setup and preserves the full roster after elimination", async ({ page }) => {
+  const frame = await openGame(page);
+  await frame.locator("#word").fill("Orbit");
+  const names = ["Asha", "Ben", "Chen"];
+  await start(frame, names);
+  for (const name of names) {
+    await expect(frame.locator("#currentPlayer")).toHaveText(name);
+    await frame.getByRole("button", { name: "Next Player" }).click();
+  }
+  await frame.getByRole("button", { name: "Go to Voting" }).click();
+  for (let i = 0; i < names.length; i++) await frame.locator(".voteBox").first().click();
+  await expect(frame.locator("#resultText")).toContainText(/imposter/i);
+  await expect(frame.locator("#app")).not.toContainText(/round/i);
+  await frame.locator(".restartBtn").click();
+  await expect(frame.locator("#setup")).toBeVisible();
+  await expect(frame.locator("#modeSelect")).toHaveValue("manual");
+  await expect(frame.locator("#word")).toHaveValue("Orbit");
+  await frame.locator("#word").fill("Comet");
+  await frame.getByRole("button", { name: "Next" }).click();
+  await expect(frame.locator(".playerTag")).toHaveCount(3);
+  await expect(frame.locator(".playerTag").first()).toContainText("Asha");
+  await frame.getByRole("button", { name: "Remove Ben" }).click();
+  await frame.locator("#playerName").fill("Dina");
+  await frame.getByRole("button", { name: "Add Player" }).click();
+  await frame.getByRole("button", { name: "Start Game" }).click();
+  const words = [];
+  for (const name of ["Asha", "Chen", "Dina"]) {
+    await expect(frame.locator("#currentPlayer")).toHaveText(name);
+    words.push(await reveal(frame));
+    await frame.getByRole("button", { name: "Next Player" }).click();
+  }
+  expect(words.sort()).toEqual(["Comet", "Comet", "IMPOSTER"]);
+  await frame.locator(".restartBtn").click();
+  await frame.getByRole("button", { name: "Next" }).click();
+  await expect(frame.locator(".playerTag")).toHaveCount(3);
+  await expect(frame.locator(".playerTag").filter({ hasText: "Ben" })).toHaveCount(0);
+  await frame.locator(".exitBtn").click();
+  await expect(frame.locator("#setup")).toBeVisible();
+  await expect(frame.locator("#word")).toHaveValue("");
+  await expect(frame.locator(".playerTag")).toHaveCount(0);
+});
+
+test("Imposter restart preserves deck and topic choices, and exit clears them", async ({ page }) => {
+  await page.route("**/api/decks", route => route.fulfill({ json: { decks: [{
+    id: "biology", title: "Biology", items: [{ term: "Cell" }],
+  }] } }));
+  const frame = await openGame(page);
+  const mode = frame.locator("#modeSelect");
+  await mode.selectOption("deck");
+  await frame.locator("#sharedDeckSelect").selectOption("biology");
+  await frame.locator("#imposters").fill("2");
+  await start(frame, ["Anu", "Bina", "Chloe", "Dylan", "Ella"]);
+  await frame.locator("#holdBtn").dispatchEvent("mousedown");
+  await frame.locator(".restartBtn").click();
+  await expect(frame.locator("#wordDisplay")).toHaveText("");
+  await expect(mode).toHaveValue("deck");
+  await expect(frame.locator("#sharedDeckSelect")).toHaveValue("biology");
+  await expect(frame.locator("#imposters")).toHaveValue("2");
+  await mode.selectOption("topic");
+  await frame.locator("#topicSelect").selectOption("Food");
+  await frame.getByRole("button", { name: "Next" }).click();
+  await expect(frame.locator(".playerTag")).toHaveCount(5);
+  await frame.locator(".restartBtn").click();
+  await expect(frame.locator("#topicSelect")).toHaveValue("Food");
+  await frame.locator(".exitBtn").click();
+  await expect(mode).toHaveValue("manual");
+  await expect(frame.locator("#imposters")).toHaveValue("1");
+  await mode.selectOption("deck");
+  await expect(frame.locator("#sharedDeckSelect")).toBeEnabled();
+  await expect(frame.locator("#sharedDeckSelect")).toHaveValue("");
+});
+
+test("Imposter continues after a tie without showing a counter", async ({ page }) => {
+  const frame = await openGame(page);
+  await frame.locator("#word").fill("Sun");
+  await start(frame, ["Asha", "Ben", "O'Neil"]);
+  for (let i = 0; i < 3; i++) await frame.getByRole("button", { name: "Next Player" }).click();
+  await frame.getByRole("button", { name: "Go to Voting" }).click();
+  for (let i = 0; i < 3; i++) await frame.locator(".voteBox").nth(i).click();
+  await expect(frame.locator("#resultText")).toContainText("TIE");
+  await frame.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(frame.locator("#starter")).toBeVisible();
+  await expect(frame.locator("#app")).not.toContainText(/round/i);
+  await frame.getByRole("button", { name: "Go to Voting" }).click();
+  await expect(frame.locator(".voteBox")).toHaveCount(3);
+});
