@@ -12,6 +12,7 @@ export interface AppManifest {
   launchMode: LaunchMode;
   access: AccessPolicy;
   deckCapability: DeckCapability;
+  deckPicker?: "in-game";
   color: string;
   icon: string;
   packageName?: string;

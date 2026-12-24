@@ -13,10 +13,8 @@ let votingTurnIndex = 0;
 let voteCounts = {};
 let starterIndex = 0;
 
-let randomMode = false;
 let sharedDecks = [];
 let selectedSharedDeckId = "";
-let selectedTopicName = "";
 const sharedDeckStorageKey = "imposter:selectedSharedDeckId";
 
 // 🆕 ROUND SYSTEM
@@ -238,91 +236,43 @@ const wordBank = {
   }
 };
 
-const spanishHardVocabularyPromise = fetch("./spanish-hard-vocab.txt")
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error(`Failed to load Spanish hard vocabulary: ${response.status}`);
-    }
-
-    return response.text();
-  })
-  .then((text) => {
-    const ignoredHeadings = new Set([
-      "El medio ambiente",
-      "Las fiestas y celebraciones en los países hispanohablantes",
-      "La inmigración",
-      "Los deportes",
-      "El arte",
-      "La música",
-      "El cine y las películas",
-      "Los libros y la literatura",
-      "La tecnología",
-      "La salud",
-      "La educación",
-      "Sustantivos",
-      "Verbos",
-      "Adjetivos"
-    ]);
-
-    return Array.from(
-      new Set(
-        text
-          .split(/\r?\n/)
-          .map((line) => line.trim())
-          .filter((line) => line && !ignoredHeadings.has(line))
-      )
-    );
-  })
-  .catch(() => []);
+async function loadSpanishVocabulary() {
+  const response = await fetch("./spanish-hard-vocab.txt");
+  if (!response.ok) return [];
+  const headings = new Set([
+    "El medio ambiente", "Las fiestas y celebraciones en los países hispanohablantes",
+    "La inmigración", "Los deportes", "El arte", "La música", "El cine y las películas",
+    "Los libros y la literatura", "La tecnología", "La salud", "La educación",
+    "Sustantivos", "Verbos", "Adjetivos",
+  ]);
+  const lines = (await response.text()).split(/\r?\n/).map(line => line.trim());
+  return [...new Set(lines.filter(line => line && !headings.has(line)))];
+}
 
 function updateCategories() {
   const language = document.getElementById("language").value;
   const topicSelect = document.getElementById("topicSelect");
-
-  if (topicSelect) {
-    topicSelect.innerHTML = "";
-    const categories = Object.keys(wordBank[language] || {});
-
-    categories.forEach((cat, index) => {
-      const option = document.createElement("option");
-      option.value = cat;
-      option.textContent = cat;
-      if (index === 0) option.selected = true;
-      topicSelect.appendChild(option);
-    });
-
-    selectedTopicName = topicSelect.value || categories[0] || "";
+  topicSelect.replaceChildren();
+  if (language === "Spanish" && !wordBank.Spanish["Vocabulario avanzado"]) {
+    loadSpanishVocabulary().then(words => {
+      if (!words.length || wordBank.Spanish["Vocabulario avanzado"]) return;
+      wordBank.Spanish["Vocabulario avanzado"] = words;
+      if (document.getElementById("language").value === "Spanish") {
+        topicSelect.add(new Option("Vocabulario avanzado", "Vocabulario avanzado"));
+      }
+    }).catch(() => {});
   }
-
-  document.getElementById("word").value = "";
-  updateWordMode();
+  for (const topic of Object.keys(wordBank[language])) {
+    topicSelect.add(new Option(topic.replace(/([a-z])([A-Z])/g, "$1 $2"), topic));
+  }
 }
 
-function getLanguageWords(language) {
-  return Object.values(wordBank[language] || {})
-    .flat()
-    .map((word) => String(word).trim())
-    .filter(Boolean);
-}
-
-function getDifficultyWords(language, difficulty, overrides = {}) {
-  if (language === "Spanish" && difficulty === "hard" && overrides.spanishHardWords?.length) {
-    return overrides.spanishHardWords;
-  }
-
-  const unique = Array.from(new Set(getLanguageWords(language)));
+function topicWords(language, topic, difficulty) {
+  const words = wordBank[language]?.[topic] || [];
+  if (difficulty === "any") return words;
   const threshold = difficulty === "hard" ? 8 : difficulty === "medium" ? 6 : 4;
-  const filtered = unique.filter((word) => (difficulty === "hard" ? word.length >= threshold : word.length <= threshold));
-  return filtered.length > 0 ? filtered : unique;
-}
-
-function getCustomVocabulary() {
-  const textarea = document.getElementById("customVocab");
-  if (!textarea) return [];
-  return textarea.value
-    .split(/[\n,]/g)
-    .map((word) => word.trim())
-    .filter(Boolean);
+  const filtered = words.filter(word => difficulty === "hard" ? word.length >= threshold : word.length <= threshold);
+  return filtered.length ? filtered : words;
 }
 
 function parseDeckWords(text) {
@@ -354,35 +304,12 @@ function pickRandomFromList(items) {
 }
 
 function updateWordMode() {
-  const wordWrap = document.getElementById("wordWrap");
-  const topicWrap = document.getElementById("topicWrap");
-  const difficultyWrap = document.getElementById("difficultyWrap");
-  const customWrap = document.getElementById("customWrap");
-  const deckWrap = document.getElementById("deckWrap");
-
-  wordWrap.style.display = "grid";
-  topicWrap.style.display = "grid";
-  difficultyWrap.style.display = "grid";
-  customWrap.style.display = "grid";
-  deckWrap.style.display = "grid";
-}
-
-function useTopicMode() {
-  const modeSelect = document.getElementById("modeSelect");
-  if (modeSelect) {
-    modeSelect.value = "topic";
-  }
-  const topicSelect = document.getElementById("topicSelect");
-  selectedTopicName = topicSelect?.value || selectedTopicName;
-  updateWordMode();
-}
-
-function useDeckMode() {
-  const modeSelect = document.getElementById("modeSelect");
-  if (modeSelect) {
-    modeSelect.value = "custom";
-  }
-  updateWordMode();
+  const mode = document.getElementById("modeSelect").value;
+  document.getElementById("wordWrap").hidden = mode !== "manual";
+  document.getElementById("topicWrap").hidden = mode !== "topic";
+  document.getElementById("deckWrap").hidden = mode !== "deck";
+  document.getElementById("setupError").textContent = "";
+  if (mode === "deck") loadSharedDecks();
 }
 
 // =========================
@@ -399,123 +326,76 @@ function show(id) {
 // RANDOM WORD SYSTEM
 // =========================
 
-function loadSharedDecks() {
-  fetch("/api/decks", {
-    credentials: "include",
-  })
-    .then((response) => response.json())
-    .then((payload) => {
-      sharedDecks = Array.isArray(payload?.decks) ? payload.decks : [];
-      const queryDeckId = new URLSearchParams(window.location.search).get("deckId");
-      const storedDeckId = window.localStorage.getItem(sharedDeckStorageKey);
-      if (queryDeckId) {
-        selectedSharedDeckId = queryDeckId;
-      } else if (storedDeckId) {
-        selectedSharedDeckId = storedDeckId;
-      }
-      renderSharedDeckOptions();
-      if (selectedSharedDeckId) {
-        selectSharedDeck(selectedSharedDeckId);
-      }
-      updateWordMode();
-    })
-    .catch(() => {
-      sharedDecks = [];
-      renderSharedDeckOptions();
-      updateWordMode();
-    });
+async function loadSharedDecks() {
+  const picker = document.getElementById("sharedDeckSelect");
+  const status = document.getElementById("sharedDeckStatus");
+  picker.disabled = true;
+  picker.replaceChildren(new Option("Loading decks…", ""));
+  sharedDecks = [];
+  status.textContent = "Loading decks…";
+  try {
+    const response = await fetch("/api/decks", { credentials: "include" });
+    if (!response.ok) throw new Error("Deck library unavailable");
+    const payload = await response.json();
+    sharedDecks = Array.isArray(payload.decks) ? payload.decks : [];
+    picker.replaceChildren(new Option("Choose a shared deck", ""));
+    for (const deck of sharedDecks) {
+      picker.add(new Option(deck.title || deck.fileName || "Shared deck", deck.id));
+    }
+    const saved = selectedSharedDeckId || window.localStorage.getItem(sharedDeckStorageKey);
+    picker.value = sharedDecks.some(deck => deck.id === saved) ? saved : "";
+    selectSharedDeck(picker.value);
+    picker.disabled = !sharedDecks.length;
+  } catch {
+    sharedDecks = [];
+    picker.replaceChildren(new Option("Decks unavailable", ""));
+    status.textContent = "Could not load decks. Select Upload deck again to retry.";
+  }
 }
 
-function renderSharedDeckOptions() {
-  const deckSelect = document.getElementById("sharedDeckSelect");
-  if (!deckSelect) return;
-
-  deckSelect.innerHTML = "";
-
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = sharedDecks.length ? "Choose a shared deck" : "No shared decks yet";
-  deckSelect.appendChild(placeholder);
-
-  sharedDecks.forEach((deck) => {
-    const option = document.createElement("option");
-    option.value = deck.id;
-    option.textContent = deck.title || deck.fileName || "Shared deck";
-    deckSelect.appendChild(option);
-  });
-
-  deckSelect.value = selectedSharedDeckId || "";
+function deckWords(deck) {
+  if (!deck) return [];
+  if (!Array.isArray(deck.items)) return parseDeckWords(deck.text);
+  return [...new Set(deck.items.map(item => item.term?.trim()).filter(Boolean))];
 }
 
 function selectSharedDeck(deckId) {
   selectedSharedDeckId = deckId;
-  if (selectedSharedDeckId) {
-    window.localStorage.setItem(sharedDeckStorageKey, selectedSharedDeckId);
-  } else {
-    window.localStorage.removeItem(sharedDeckStorageKey);
-  }
-
-  const deck = getSelectedSharedDeck();
-  const status = document.getElementById("sharedDeckStatus");
-
-  if (!deck || !deck.text) {
-    if (status) {
-      status.textContent = "Pick a deck already uploaded in the hub sidebar.";
-    }
-    return;
-  }
-
-  if (status) {
-    const parsedWords = parseDeckWords(deck.text);
-    status.textContent = `${deck.title || deck.fileName || "Shared deck"} selected (${parsedWords.length} items ready).`;
-  }
-  const modeSelect = document.getElementById("modeSelect");
-  if (modeSelect) {
-    modeSelect.value = "custom";
-  }
-  updateWordMode();
+  if (deckId) window.localStorage.setItem(sharedDeckStorageKey, deckId);
+  else window.localStorage.removeItem(sharedDeckStorageKey);
+  const terms = deckWords(getSelectedSharedDeck());
+  document.getElementById("sharedDeckStatus").textContent = !deckId
+    ? "Choose a deck from Arcade → Decks."
+    : terms.length ? terms.length + " terms ready" : "This deck has no usable terms.";
+  document.getElementById("setupError").textContent = "";
 }
 
-// =========================
-// SETUP FLOW
-// =========================
-
-async function goToPlayers() {
+function goToPlayers() {
   const mode = document.getElementById("modeSelect").value;
-  const language = document.getElementById("language").value;
-  const difficulty = document.getElementById("difficultySelect").value;
-  const sharedDeck = getSelectedSharedDeck();
-  const deckWords = sharedDeck?.text ? parseDeckWords(sharedDeck.text) : [];
-  const typedWord = document.getElementById("word").value.trim();
-
-  if (typedWord) {
-    word = typedWord;
+  const error = document.getElementById("setupError");
+  if (mode === "manual") {
+    word = document.getElementById("word").value.trim();
   } else if (mode === "topic") {
-    const topicSelect = document.getElementById("topicSelect");
-    const currentTopic = topicSelect?.value || selectedTopicName || "";
-    const words = (wordBank[language] && wordBank[language][currentTopic]) || [];
-    word = pickRandomFromList(words);
-  } else if (mode === "difficulty") {
-    const spanishHardWords = language === "Spanish" && difficulty === "hard"
-      ? await spanishHardVocabularyPromise
-      : [];
-    const words = getDifficultyWords(language, difficulty, { spanishHardWords });
-    word = words[Math.floor(Math.random() * words.length)] || "";
-  } else if (mode === "custom") {
-    const customWordsText = getCustomVocabulary();
-    const activeDeckWords = deckWords.length ? deckWords : [];
-    const chosenDeckWords = activeDeckWords.length ? activeDeckWords : customWordsText;
-    word = pickRandomFromList(chosenDeckWords);
+    word = pickRandomFromList(topicWords(
+      document.getElementById("language").value,
+      document.getElementById("topicSelect").value,
+      document.getElementById("difficultySelect").value,
+    ));
+  } else {
+    word = pickRandomFromList(deckWords(getSelectedSharedDeck()));
   }
-
-  imposters = parseInt(document.getElementById("imposters").value);
-
-  // 🔥 STRICT CHECK
-  if (!word || word.length === 0) {
-    alert("Enter a word, select a topic, or choose a deck");
+  if (!word) {
+    error.textContent = mode === "deck" ? "Choose a deck with usable terms." : "Enter a secret word.";
     return;
   }
 
+  imposters = Number(document.getElementById("imposters").value);
+  if (!Number.isInteger(imposters) || imposters < 1) {
+    error.textContent = "Choose at least one imposter.";
+    return;
+  }
+  error.textContent = "";
+  document.getElementById("playerError").textContent = "";
   show("playersScreen");
 }
 
@@ -563,10 +443,17 @@ function renderPlayers() {
 // =========================
 
 function startGame() {
+  const error = document.getElementById("playerError");
   if (players.length < 3) {
-    alert("Need at least 3 players");
+    error.textContent = "Need at least 3 players.";
     return;
   }
+
+  if (imposters >= players.length) {
+    error.textContent = "Choose fewer imposters than players.";
+    return;
+  }
+  error.textContent = "";
 
   // 🆕 ROUND CALCULATION
   totalRounds = players.length - 3;
@@ -828,4 +715,3 @@ function restartGame() {
 
 updateCategories();
 updateWordMode();
-loadSharedDecks();

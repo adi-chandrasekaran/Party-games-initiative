@@ -27,6 +27,11 @@ test("decks stay in the library until a compatible Arcade game chooses one, then
 
   await arcadeTabs.getByRole("button", { name: "Games", exact: true }).click();
   await expect(page.locator(".selectedDeckBanner")).toHaveCount(0);
+  await page.locator(".rx-tile").filter({ hasText: "Imposter" }).click();
+  const imposter = page.frameLocator(".sameOriginMicroappFrame");
+  await imposter.locator("#modeSelect").selectOption({ label: "Upload deck" });
+  await imposter.locator("#sharedDeckSelect").selectOption({ label: deckTitle });
+  await page.getByRole("button", { name: "Back to Arcade" }).click();
   await page.locator(".rx-tile").filter({ hasText: "Flashcards" }).click();
   const gameDeckLibrary = page.locator(".gameDeckLibrary");
   await expect(gameDeckLibrary).toBeVisible();

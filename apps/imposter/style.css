@@ -168,6 +168,21 @@ body {
   gap: 14px;
 }
 
+.imposterSetupCard [hidden],
+.screen [role="alert"]:empty {
+  display: none;
+}
+
+#topicWrap:not([hidden]) {
+  display: grid;
+  gap: inherit;
+}
+
+.screen [role="alert"] {
+  color: var(--rx-error, #ffe7af);
+  font-weight: 700;
+}
+
 .imposterSetupCard label {
   display: grid;
   gap: 8px;
@@ -241,7 +256,7 @@ button {
 }
 
 .topButtons {
-  position: fixed;
+  position: absolute;
   top: 15px;
   right: 15px;
   display: flex;
@@ -477,7 +492,6 @@ h2 {
 
 :root[data-forge-shell="recess"] .screen .muted,
 :root[data-forge-shell="recess"] #sharedDeckStatus {
-  /* The status line carries an inline white colour from the previous design. */
   color: var(--rx-muted) !important;
   font-weight: 400 !important;
 }

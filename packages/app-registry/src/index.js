@@ -10,7 +10,7 @@ import {
 } from "@forge/contracts";
 
 export const appManifests = Object.freeze([
-  { id: "imposter", title: "IMPOSTER", subtitle: "Find the secret player", area: "arcade", canonicalRoute: "/arcade/imposter", launchMode: "same-origin", sameOriginEntry: "/microapps/imposter/index.html", access: "public-host", deckCapability: "optional", color: "#ff2fa3", icon: "imposter", packageName: "imposter-game", apiContracts: ["platformGames", "gameAccess", "canHost"] },
+  { id: "imposter", title: "IMPOSTER", subtitle: "Find the secret player", area: "arcade", canonicalRoute: "/arcade/imposter", launchMode: "same-origin", sameOriginEntry: "/microapps/imposter/index.html", access: "public-host", deckCapability: "optional", deckPicker: "in-game", color: "#ff2fa3", icon: "imposter", packageName: "imposter-game", apiContracts: ["platformGames", "gameAccess", "canHost"] },
   { id: "flashcards", title: "FLASHCARDS", subtitle: "Study term-definition pairs", area: "arcade", canonicalRoute: "/arcade/flashcards", launchMode: "embedded", access: "authenticated-member", deckCapability: "optional", color: "#8b5cf6", icon: "flashcards", apiContracts: [], },
   { id: "quiz-bowl", title: "QUIZ BOWL", subtitle: "Multiple choice challenge", area: "arcade", canonicalRoute: "/arcade/quiz-bowl", launchMode: "embedded", access: "authenticated-member", deckCapability: "optional", color: "#06b6d4", icon: "quizbowl", apiContracts: [], },
   { id: "word-match", title: "WORD MATCH", subtitle: "Match terms to definitions", area: "arcade", canonicalRoute: "/arcade/word-match", launchMode: "embedded", access: "authenticated-member", deckCapability: "optional", color: "#10b981", icon: "wordmatch", apiContracts: [], },

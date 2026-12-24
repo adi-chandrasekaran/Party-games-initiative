@@ -326,7 +326,7 @@ function SameOriginMicroapp({ app, onBack, decks, selectedDeckId, onSelectDeck, 
   if (previewRequested) {
     source.searchParams.set("dev-auth", "1");
   }
-  if (selectedDeckId) source.searchParams.set("deckId", selectedDeckId);
+  if (selectedDeckId && app.deckPicker !== "in-game") source.searchParams.set("deckId", selectedDeckId);
 
   const hideEmbeddedPreviewBackButton = (event) => {
     if (!figmaShellEnabled) return;
@@ -360,7 +360,7 @@ function SameOriginMicroapp({ app, onBack, decks, selectedDeckId, onSelectDeck, 
             markFrameForShell();
           }}
         />
-        {app.deckCapability !== "none" ? (
+        {app.deckCapability !== "none" && app.deckPicker !== "in-game" ? (
           <GameDeckLibrary
             compact
             appId={app.id}

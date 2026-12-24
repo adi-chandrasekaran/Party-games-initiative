@@ -69,57 +69,52 @@
       <div class="imposterHero">
         <p class="badge">AISC Forge</p>
         <h1>Imposter Who</h1>
-        <p class="heroCopy">Choose a manual word, a random topic, a difficulty preset, or upload your own vocabulary list.</p>
+        <p class="heroCopy">Choose a secret word and the number of imposters.</p>
       </div>
 
       <div class="imposterSetupCard">
         <label>
-          <span>Language</span>
-          <select id="language" onchange="updateCategories()">
-            <option>English</option>
-            <option>Spanish</option>
-            <option>French</option>
-          </select>
-        </label>
-
-        <label>
           <span>Word source</span>
           <select id="modeSelect" onchange="updateWordMode()">
-            <option value="manual">Type a word</option>
-            <option value="topic">Random from topic</option>
-            <option value="difficulty">Use difficulty set</option>
-            <option value="custom">Upload custom vocabulary</option>
-          </select>
-        </label>
-
-        <label id="difficultyWrap">
-          <span>Difficulty</span>
-          <select id="difficultySelect" onchange="updateWordMode()">
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
+            <option value="manual">Enter manually</option>
+            <option value="topic">Random</option>
+            <option value="deck">Upload deck</option>
           </select>
         </label>
 
         <label id="wordWrap">
           <span>Secret word</span>
-          <input id="word" placeholder="Enter secret word">
+          <input id="word" placeholder="Enter secret word" autocomplete="off">
         </label>
 
-        <label id="topicWrap" style="display:none">
-          <span>Topic</span>
-          <select id="topicSelect" onchange="useTopicMode()"></select>
-        </label>
+        <div id="topicWrap" hidden>
+          <label>
+            <span>Language</span>
+            <select id="language" onchange="updateCategories()">
+              <option>English</option>
+              <option>Spanish</option>
+              <option>French</option>
+            </select>
+          </label>
+          <label>
+            <span>Topic</span>
+            <select id="topicSelect"></select>
+          </label>
+          <label>
+            <span>Difficulty</span>
+            <select id="difficultySelect">
+              <option value="any">Any difficulty</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+        </div>
 
-        <label id="customWrap" style="display:none">
-          <span>Shared deck vocabulary</span>
-          <textarea id="customVocab" placeholder="One word per line or comma-separated"></textarea>
-        </label>
-
-        <label id="deckWrap" style="display:none">
+        <label id="deckWrap" hidden>
           <span>Choose deck</span>
-          <select id="sharedDeckSelect" onchange="selectSharedDeck(this.value); useDeckMode();"></select>
-          <small id="sharedDeckStatus" style="color: rgba(255,255,255,0.72); font-weight: 700;">Pick a deck already uploaded in the hub sidebar.</small>
+          <select id="sharedDeckSelect" aria-label="Choose deck" aria-describedby="sharedDeckStatus" onchange="selectSharedDeck(this.value)"></select>
+          <small id="sharedDeckStatus" class="muted"></small>
         </label>
 
         <label>
@@ -127,6 +122,7 @@
           <input id="imposters" type="number" value="1" min="1">
         </label>
 
+        <p id="setupError" role="alert"></p>
         <button onclick="goToPlayers()">Next</button>
       </div>
     </div>
@@ -137,6 +133,7 @@
     <h2>Enter Players</h2>
 
     <div id="playersList"></div>
+    <p role="alert" id="playerError"></p>
 
     <input id="playerName" placeholder="Player name">
     <button onclick="addPlayer()">Add Player</button>
