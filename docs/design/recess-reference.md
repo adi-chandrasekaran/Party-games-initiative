@@ -70,13 +70,13 @@ things done on your own. Do not rotate colours for decoration, and do not use gr
 
 ## Game Surfaces
 
-The six Arcade games use the same tokens as the shell (`packages/design-tokens/recess.css`) and
+The Arcade games use the same tokens as the shell (`packages/design-tokens/recess.css`) and
 follow the hub's theme. A game is still its own page with its own layout; these rules keep it in
 the same family.
 
 - **Ground and panels:** the page is `--rx-ground`; setup forms, lobbies, and result panels are
   `--rx-surface` blocks with a 24 px radius. No gradients, glows, glass blur, or text shadows.
-- **Group colour:** games you host or join with friends (Imposter, Quiz Shooter, Build A Beast)
+- **Group colour:** games you host or join with friends (Imposter)
   use cobalt for their main action and highlighted surfaces. Deck study games (Flashcards, Quiz
   Bowl, Word Match) use yellow for the surface being studied, with an ink pill as the action.
   This matches the launcher tiles that open them.
@@ -89,8 +89,6 @@ the same family.
   visible label.
 - **Right and wrong:** `--rx-ok` and `--rx-error` on their `--rx-ok-surface` and
   `--rx-error-surface` tints, always with a word or mark as well as the colour.
-- **Game art:** the Quiz Shooter 3D scene and the Build A Beast battle view keep their own art;
-  only the interface around them follows these rules.
 
 ## Accessibility
 

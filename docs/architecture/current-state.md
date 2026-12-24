@@ -8,7 +8,7 @@ TypeScript platform server serves the built hub, all staged micro-app assets, HT
 Socket.IO namespaces from one origin per running instance.
 
 The hub is a React/Vite application and still contains shared HTTP handlers in
-`apps/hub/server.js`. The app registry provides routes and capabilities for six Arcade games and
+`apps/hub/server.js`. The app registry provides routes and capabilities for four Arcade games and
 four Planner tools. Some apps are rendered by the hub and others load in same-origin frames.
 Recess is the default shell after sign-in. The Figma shell remains available at `?shell=figma`.
 

@@ -2,8 +2,6 @@ import { expect, test } from "@playwright/test";
 
 const sameOriginLaunchers = [
   ["arcade", "Imposter", "/arcade/imposter", "Imposter Who"],
-  ["arcade", "Quiz Shooter", "/arcade/quiz-shooter", "Quiz Shooter 3D"],
-  ["arcade", "Build A Beast", "/arcade/build-a-beast", "Build-a-Beast"],
   ["planner", "Habit Tracker", "/planner/habit-tracker", "Habit Tracker"],
   ["planner", "To-Do Board", "/planner/todo-board", "To-Do Board"],
   ["planner", "Timer", "/planner/timer", "Timer"],
@@ -50,3 +48,16 @@ for (const title of internalArcadeLaunchers) {
     await expect(page.getByRole("button", { name: "Back to Arcade" })).toBeVisible();
   });
 }
+
+test("retired games are unavailable in both shells and through platform access", async ({ page }) => {
+  for (const shell of ["recess", "figma"]) {
+    await page.goto("/?dev-auth=1&workspace=arcade&shell=" + shell);
+    await expect(page.locator(".rx-tile, .launchCardButton")).toHaveCount(4);
+    await expect(page.getByText(/quiz shooter|build a beast/i)).toHaveCount(0);
+  }
+  for (const id of ["quiz-shooter", "build-a-beast"]) {
+    expect((await page.request.get("/api/platform/game-access/" + id)).status()).toBe(404);
+    expect((await page.request.get("/arcade/" + id)).status()).toBe(404);
+    expect((await page.request.get("/microapps/" + id + "/index.html")).status()).toBe(404);
+  }
+});

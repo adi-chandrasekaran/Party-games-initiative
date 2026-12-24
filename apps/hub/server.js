@@ -345,15 +345,17 @@ function topEntryFromCounts(counts) {
 }
 
 function buildUserStats(store, userId) {
-  const plays = store.games.userPlays[userId] || [];
+  const titles = new Set(appManifests.map(app => app.title.toLowerCase()));
+  const active = title => titles.has(String(title).toLowerCase());
+  const plays = (store.games.userPlays[userId] || []).filter(play => active(play.title));
   const counts = plays.reduce((acc, item) => {
     acc[item.title] = (acc[item.title] || 0) + 1;
     return acc;
   }, {});
   const recentGame = plays[0] || null;
   const mostPlayed = topEntryFromCounts(counts);
-  const hubMostPopular = topEntryFromCounts(store.games.counts);
-  const ratings = store.games.ratings.filter((entry) => entry.userId === userId);
+  const hubMostPopular = topEntryFromCounts(Object.fromEntries(Object.entries(store.games.counts).filter(([title]) => active(title))));
+  const ratings = store.games.ratings.filter((entry) => entry.userId === userId && active(entry.game));
 
   return {
     recentGame,
@@ -1214,6 +1216,9 @@ const STATIC_CONTENT_TYPES = {
 async function serveHubAsset(req, res, staticRoot, routePath) {
   if (!staticRoot || !["GET", "HEAD"].includes(req.method || "")) return false;
   const requestedPath = decodeURIComponent(routePath);
+  const [area, id] = requestedPath.split("/").slice(1);
+  if (area === "microapps" && !appManifests.some(app => app.id === id && app.sameOriginEntry)) return false;
+  if (area === "arcade" && id && !appManifests.some(app => app.area === area && app.id === id)) return false;
   const relativePath = requestedPath === "/" ? "index.html" : requestedPath.replace(/^\/+/, "");
   const root = path.resolve(staticRoot);
   const target = path.resolve(root, relativePath);

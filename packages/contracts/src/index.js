@@ -10,8 +10,6 @@ export const API_CONTRACTS = Object.freeze({
 });
 
 export const REALTIME_CONTRACTS = Object.freeze({
-  quizShooter: Object.freeze(["room:create", "room:join", "game:start"]),
-  buildABeast: Object.freeze(["room:create", "room:join", "game:start"]),
 });
 
 export function isOneOf(value, values) {

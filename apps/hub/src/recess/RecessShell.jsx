@@ -80,21 +80,6 @@ const ICON_PATHS = {
       <path d="M7.5 11h2M14.5 11h2" />
     </>
   ),
-  quiz: (
-    <>
-      <circle cx="12" cy="12" r="8" />
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-    </>
-  ),
-  beast: (
-    <>
-      <path d="M5 9 4 4l4 3M19 9l1-5-4 3" />
-      <rect x="4" y="7" width="16" height="13" rx="6" />
-      <circle cx="12" cy="13" r="2.5" />
-      <path d="M9 17.5h6" />
-    </>
-  ),
   flashcards: (
     <>
       <rect x="3" y="7" width="14" height="11" rx="2" />
@@ -323,7 +308,7 @@ function ActionStrip({ title, text, actionLabel, onAction }) {
 
 function HomePage({ onSelectView }) {
   const openAreas = [
-    { id: "arcade", title: "Arcade", text: "Six learning games. Host a room for friends, or study on your own with a deck." },
+    { id: "arcade", title: "Arcade", text: "Learning games. Host a room for friends, or study on your own with a deck." },
     { id: "planner", title: "Planner", text: "Four personal tools: Habit Tracker, To-Do Board, Timer and Assignments." },
   ];
   const requestAreas = [
@@ -412,7 +397,7 @@ function WorkspacePage({ workspace, tab, onSelectTab, arcadeApps, plannerApps, o
         lede={
           isPlanner
             ? "Four personal tools for habits, tasks, study time and assignments."
-            : "Six learning games built by AISC students. Host a room for friends, or study on your own with a deck."
+            : "Learning games built by AISC students. Host a room for friends, or study on your own with a deck."
         }
       >
         <nav className="rx-tabs" aria-label={`${title} sections`}>

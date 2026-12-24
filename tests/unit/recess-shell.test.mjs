@@ -30,9 +30,9 @@ test("a stored theme wins over the skin default and junk values are ignored", ()
 
 test("registry titles are shown in title case, including hyphenated words", () => {
   assert.equal(formatAppTitle("IMPOSTER"), "Imposter");
-  assert.equal(formatAppTitle("BUILD A BEAST"), "Build A Beast");
+  assert.equal(formatAppTitle("WORD MATCH"), "Word Match");
   assert.equal(formatAppTitle("TO-DO BOARD"), "To-Do Board");
-  assert.equal(formatAppTitle("Quiz Shooter"), "Quiz Shooter");
+  assert.equal(formatAppTitle("Quiz Bowl"), "Quiz Bowl");
   assert.equal(formatAppTitle(""), "");
   assert.equal(formatAppTitle(undefined), "");
 });
@@ -45,12 +45,12 @@ test("every registered app keeps a non-empty launcher title after formatting", (
   }
 });
 
-test("the Arcade launcher lists all six games exactly once across its two groups", () => {
+test("the Arcade launcher lists all four games exactly once across its two groups", () => {
   const arcade = listLauncherCards("arcade");
   const groups = groupArcadeApps(arcade);
 
   assert.deepEqual(groups.map((group) => group.id), ["together", "solo"]);
-  assert.deepEqual(groups[0].apps.map((app) => app.id), ["imposter", "quiz-shooter", "build-a-beast"]);
+  assert.deepEqual(groups[0].apps.map((app) => app.id), ["imposter"]);
   assert.deepEqual(groups[1].apps.map((app) => app.id), ["flashcards", "quiz-bowl", "word-match"]);
   assert.equal(groups.flatMap((group) => group.apps).length, arcade.length);
 });
@@ -75,11 +75,11 @@ test("profile activity never invents numbers when the server reports none", () =
 
 test("profile activity shows what the server reports", () => {
   const tiles = profileActivity({
-    recentGame: { title: "QUIZ SHOOTER" },
+    recentGame: { title: "QUIZ BOWL" },
     mostPlayedGame: { title: "IMPOSTER", count: 3 },
   });
   assert.deepEqual(tiles, [
-    { id: "recent", label: "Last played", value: "Quiz Shooter", empty: false },
+    { id: "recent", label: "Last played", value: "Quiz Bowl", empty: false },
     { id: "most-played", label: "Most played · 3 plays", value: "Imposter", empty: false },
   ]);
 

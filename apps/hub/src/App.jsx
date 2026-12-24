@@ -34,7 +34,7 @@ const FORGE_HOME_CARDS = [
     id: "arcade",
     title: "Arcade",
     icon: "arcade",
-    summary: "Launch the six arcade games and open deck-powered play from a clean Figma-style grid.",
+    summary: "Play with friends or study with a deck.",
   },
   {
     id: "planner",
@@ -167,25 +167,6 @@ function GameIcon({ type }) {
         <path d="M31 36 Q59 48 90 36" fill="#333" stroke="#240044" strokeWidth="5" />
         <line x1="59" y1="64" x2="59" y2="84" stroke="#240044" strokeWidth="6" strokeLinecap="round" />
         <line x1="48" y1="68" x2="72" y2="70" stroke="#240044" strokeWidth="6" strokeLinecap="round" />
-      </svg>
-    );
-  }
-
-  if (type === "quiz") {
-    return (
-      <svg viewBox="0 0 120 120" className="svgIcon">
-        <circle cx="38" cy="38" r="17" fill="#ffffff" stroke="#240044" strokeWidth="5" />
-        <line x1="38" y1="23" x2="38" y2="53" stroke="#f02b4f" strokeWidth="5" />
-        <line x1="23" y1="38" x2="53" y2="38" stroke="#f02b4f" strokeWidth="5" />
-        <rect x="47" y="55" width="46" height="22" rx="8" fill="#f4f8ff" stroke="#240044" strokeWidth="5" />
-        <circle cx="58" cy="66" r="9" fill="#ffd034" stroke="#240044" strokeWidth="4" />
-        <text x="54" y="71" fontSize="14" fontWeight="900" fill="#240044">
-          ?
-        </text>
-        <rect x="35" y="76" width="46" height="13" rx="7" fill="#2356ff" stroke="#240044" strokeWidth="5" />
-        <path d="M91 53 L105 43" stroke="#ffe66d" strokeWidth="5" strokeLinecap="round" />
-        <path d="M94 64 L110 64" stroke="#ffe66d" strokeWidth="5" strokeLinecap="round" />
-        <path d="M91 76 L105 87" stroke="#ffe66d" strokeWidth="5" strokeLinecap="round" />
       </svg>
     );
   }
@@ -2890,9 +2871,8 @@ export default function App() {
     chats: { threads: [] },
     privateApps: { invites: [], memberships: [], all: [EMPTY_PRIVATE_APP], requestedIds: [] },
   });
-  const directMicroapp = ["imposter", "quiz-shooter", "build-a-beast", "habit-tracker", "todo-board", "timer", "assignments"]
-    .map((id) => getHubAppManifest(id))
-    .find((app) => app?.canonicalRoute === window.location.pathname);
+  const directMicroapp = [...ARCADE_APPS, ...PLANNER_APPS]
+    .find((app) => app.launchMode === "same-origin" && app.canonicalRoute === window.location.pathname);
   const [activeView, setActiveView] = useState(() => {
     if (directMicroapp) return directMicroapp.area;
     const params = new URLSearchParams(window.location.search);

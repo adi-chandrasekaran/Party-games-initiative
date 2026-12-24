@@ -126,14 +126,12 @@ for (const [viewportName, viewport] of viewports) {
       await snapshot(page, `${prefix}-word-match`);
     });
 
-    test(`Recess multiplayer games ${viewportName} ${theme}`, async ({ page }) => {
+    test(`Recess Imposter ${viewportName} ${theme}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await openArcade(page, theme);
 
       for (const [title, name, ready] of [
         ["Imposter", "imposter", (frame) => frame.getByRole("heading", { name: "Imposter Who" })],
-        ["Quiz Shooter", "quiz-shooter", (frame) => frame.getByRole("button", { name: "Host Game" })],
-        ["Build A Beast", "build-a-beast", (frame) => frame.getByRole("button", { name: "Host Game" })],
       ]) {
         await openGame(page, title);
         const frame = page.frameLocator(".sameOriginMicroappFrame");

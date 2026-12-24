@@ -43,21 +43,18 @@ touches an area.
 
 ## Arcade
 
-The arcade contains six functioning games:
+The arcade contains four functioning games:
 
 1. Imposter
-2. Quiz Shooter
-3. Build A Beast
-4. Flashcards
-5. Quiz Bowl
-6. Word Match
+2. Flashcards
+3. Quiz Bowl
+4. Word Match
 
 Arcade workspace utilities include statistics, chats, and decks, shown as tabs beside the game
 list. Public games can be hosted or joined by any authenticated AISC member using their existing
-Forge identity. The launcher lists hosted multiplayer games (Imposter, Quiz Shooter, Build A
-Beast) separately from deck study games (Flashcards, Quiz Bowl, Word Match).
+Forge identity. The launcher lists hosted games (Imposter) separately from deck study games (Flashcards, Quiz Bowl, Word Match).
 
-In the Recess shell all six games are drawn on Recess game surfaces and follow the shell's light
+In the Recess shell all four games are drawn on Recess game surfaces and follow the shell's light
 or dark theme, including while a game is open. A running game shows a "Back to Arcade" control
 and, where the game uses decks, a deck picker for that game only. Their rules, rooms, and scoring
 are unchanged, and the legacy shell at `?shell=figma` shows each game as it was.
@@ -70,12 +67,6 @@ are unchanged, and the legacy shell at `?shell=figma` shows each game as it was.
 - Supports selecting an already uploaded deck without re-uploading it.
 - Selects one hidden random word from a chosen deck for a game.
 - Preserves the chosen deck when returning to setup as required by the game flow.
-
-### Quiz Shooter and Build A Beast
-
-- Launch from the Arcade shell and retain existing multiplayer behavior.
-- Accept compatible selected decks from the shared deck library.
-- Public hosting is not restricted to assigned private-app hosts.
 
 ### Flashcards, Quiz Bowl, and Word Match
 
