@@ -69,7 +69,7 @@ retired games. The current registry is the source for available games.
 |---|---|---|---|
 | PR-38 | Retire Quiz Shooter and Build A Beast | In review | `feat/pr-38-retire-games` |
 | PR-39 | Competitive Crossword | In review | `feat/pr-39-crossword` |
-| PR-40 | Classroom Jeopardy | Planned | `feat/pr-40-jeopardy` |
+| PR-40 | Classroom Jeopardy | In review | `feat/pr-40-jeopardy` |
 
 ### PR-38
 
@@ -95,6 +95,10 @@ The 83 browser tests include light and dark screenshots at both supported widths
 Add a single-screen five-category classroom board with question import, named teams, random
 speakers, passing, scoring, animated feedback and a final leaderboard. Test the full round,
 keyboard use, reduced motion, audio and responsive themes. Revert to PR-39 to remove the board.
+
+Evidence. Workspace, lint, type-check, build, 57 unit tests and 22 integration tests passed.
+The browser suite covers a complete 25-question round, replay, team changes, passing, scoring,
+keyboard controls and both themes at two widths. Chromium played all four local effects.
 
 All three changes exclude deployment, authentication changes and changes to other games.
 

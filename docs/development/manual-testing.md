@@ -33,8 +33,22 @@ expired credentials, and logged-out sessions are rejected.
 
 ## Arcade launchers
 
-Use the local preview. Launch Imposter, Crossword, Flashcards, Quiz Bowl and Word Match in both shells.
+Use the local preview. Launch Imposter, Crossword, Jeopardy, Flashcards, Quiz Bowl and Word Match in both shells.
 Check that each game returns to Arcade. Verify the four Planner tools through their shell routes.
+
+### Crossword
+
+Use separate accounts for the host and each player. Paste two or more lines such as
+`STAR : A light in the sky` and `RING : A circle`. Create a room, join with its code, then
+start the race. Fill letters on each player laptop. Reload one player and check the saved
+letters. Submit and check that the host sees the finish status. End the round and compare
+the standings. Repeat with a timer to check automatic closure.
+
+### Jeopardy
+
+Select Use sample bank and enter participant names. Start the game, pick a tile, pass it
+to the second team, reveal the answer and mark it incorrect. Check the score and confetti.
+Play a second tile, award points and end the game. Check the scoreboard and mute control.
 
 ## PR-04 Figma shell
 

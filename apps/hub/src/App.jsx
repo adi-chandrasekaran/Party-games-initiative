@@ -183,6 +183,14 @@ function GameIcon({ type }) {
     </svg>;
   }
 
+  if (type === "jeopardy") {
+    return <svg viewBox="0 0 120 120" className="svgIcon">
+      <rect x="10" y="14" width="100" height="92" rx="8" fill="#2b3fe0" stroke="#240044" strokeWidth="5"/>
+      <path d="M10 44h100M10 75h100M43 14v92M77 14v92" stroke="white" strokeWidth="4"/>
+      <path d="M49 50h22v19H49z" fill="#ffc933"/>
+    </svg>;
+  }
+
   if (type === "habit") {
     return (
       <svg viewBox="0 0 120 120" className="svgIcon">

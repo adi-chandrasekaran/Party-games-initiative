@@ -43,19 +43,20 @@ touches an area.
 
 ## Arcade
 
-The arcade contains five functioning games:
+The arcade contains six functioning games:
 
 1. Imposter
 2. Crossword
-3. Flashcards
-4. Quiz Bowl
-5. Word Match
+3. Jeopardy
+4. Flashcards
+5. Quiz Bowl
+6. Word Match
 
 Arcade workspace utilities include statistics, chats, and decks, shown as tabs beside the game
 list. Public games can be hosted or joined by any authenticated AISC member using their existing
-Forge identity. The launcher lists hosted games (Imposter, Crossword) separately from deck study games (Flashcards, Quiz Bowl, Word Match).
+Forge identity. The launcher lists hosted games (Imposter, Crossword, Jeopardy) separately from deck study games (Flashcards, Quiz Bowl, Word Match).
 
-In the Recess shell all five games are drawn on Recess game surfaces and follow the shell's light
+In the Recess shell all six games are drawn on Recess game surfaces and follow the shell's light
 or dark theme, including while a game is open. A running game shows a "Back to Arcade" control
 and, where the game uses decks, a deck picker for that game only. The legacy shell at `?shell=figma` also launches these games.
 
@@ -80,6 +81,21 @@ Only the student's own letters are visible during play. A submitted puzzle is lo
 The host sees who has finished. When the timer expires, the host ends the game or all players
 submit, the scoreboard ranks correct cells first and elapsed time second. Open drafts are
 scored at closing time. Reopen the game with the same identity and room code to reconnect.
+
+### Jeopardy
+
+A teacher runs the game on one screen. Paste one line per question as
+`Category | Question | Answer` or load the editable sample. Use exactly five categories
+with five questions each. Within each category the order sets values from 100 to 500.
+Create any number of teams with one or more participants each. Separate names with commas
+or new lines. The game draws a random speaker from the current team on each selection.
+
+Pass to an untried team without penalty before revealing the answer. After the reveal,
+the teacher can add the tile value for a correct answer, deduct it for an incorrect one
+or award no points. The next team chooses the next tile. The board ends after 25 tiles or
+when the teacher confirms an early finish. Equal scores share a rank. The teacher can mute
+sound effects and reduced-motion preferences disable flips and confetti. The game runs
+in the current tab and clears on leaving the game or reloading.
 
 ### Flashcards, Quiz Bowl, and Word Match
 

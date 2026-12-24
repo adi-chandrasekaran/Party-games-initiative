@@ -14,6 +14,7 @@ const dashboard = {
     ratings: [
       { id: "imposter", title: "IMPOSTER", count: 6, average: 4.5 },
       { id: "crossword", title: "CROSSWORD", count: 0, average: null },
+      { id: "jeopardy", title: "JEOPARDY", count: 0, average: null },
       { id: "flashcards", title: "FLASHCARDS", count: 2, average: 3.5 },
       { id: "quiz-bowl", title: "QUIZ BOWL", count: 0, average: null },
       { id: "word-match", title: "WORD MATCH", count: 0, average: null },
@@ -48,7 +49,7 @@ const dashboard = {
     ],
   },
   members: [
-    { id: "m1", name: "Sample Owner", email: "sample.owner@aischennai.org", role: "admin", hostedApps: ["IMPOSTER", "CROSSWORD"], communitySpaces: [] },
+    { id: "m1", name: "Sample Owner", email: "sample.owner@aischennai.org", role: "admin", hostedApps: ["IMPOSTER", "CROSSWORD", "JEOPARDY"], communitySpaces: [] },
     { id: "m2", name: "Sample Teacher", email: "sample.teacher@aischennai.org", role: "teacher", hostedApps: [], communitySpaces: ["AP Biology"] },
     { id: "m3", name: "Sample Student", email: "sample.student@aischennai.org", role: "student", hostedApps: [], communitySpaces: [] },
     { id: "m4", name: "", email: "another.student@aischennai.org", role: "student", hostedApps: [], communitySpaces: ["Debate Society"] },

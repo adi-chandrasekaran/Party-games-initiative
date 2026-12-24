@@ -1,0 +1,98 @@
+.jp {
+  margin: auto;
+  max-width: 1350px;
+  color: var(--rx-ink, #131332);
+  font: 16px/1.4 var(--rx-text, system-ui);
+  overflow-wrap: anywhere;
+  padding-bottom: 20px;
+}
+.jp :is(h1,h2,h3) { margin: 0; text-align: left; font: 800 26px/1.1 var(--rx-display, system-ui); text-shadow: none; }
+.jp h1 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -.04em; }
+.jp header, .jp-actions, .jp-team, .jp-ranking li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.jp header { margin-bottom: 20px; }
+.jp header h1 { flex: 1; }
+.jp button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--rx-line-strong, #ccc);
+  border-radius: 25px;
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: transform .18s ease;
+}
+.jp button:not(:disabled):hover { transform: translateY(-2px); }
+.jp button:focus-visible { outline: 3px solid var(--rx-focus, #2b3fe0); outline-offset: 3px; }
+.jp button.jp-go { background: #2b3fe0; border-color: transparent; color: white; }
+.jp-setup { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.jp-panel { border-radius: 24px; padding: clamp(18px, 3vw, 32px); background: var(--rx-surface, #f3f3f8); }
+.jp-panel p { color: var(--rx-muted, #55556b); }
+.jp label { display: grid; gap: 8px; margin-top: 16px; font-weight: bold; }
+.jp :is(input,textarea) { color: var(--rx-ink, #14142b); background: var(--rx-field, white); border: 2px solid var(--rx-line-strong,#ccc); border-radius: 16px; padding: 12px; width: 100%; font: inherit; font-weight: 400; }
+.jp textarea { resize: vertical; min-height: 95px; }
+.jp textarea.jp-bank { min-height: 320px; font-size: 15px; line-height: 1.6; }
+.jp fieldset { padding: 12px 0 20px; border: 0; margin: 0; min-width: 0; border-bottom: 1px solid var(--rx-line); }
+.jp-actions { margin-top: 16px; }
+.jp [role=alert] { color: var(--rx-error, #b3261e); font-weight: 700; }
+.jp-board {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: clamp(4px, .7vw, 10px);
+  padding: clamp(6px, 1vw, 15px);
+  background: #11132f;
+  border-radius: 22px;
+  perspective: 1300px;
+}
+.jp-category, .jp .jp-tile { display: grid; place-items: center; text-align: center; background: #2b3fe0; color: white; border-radius: 12px; }
+.jp-category { font: 800 clamp(16px, 1.6vw, 26px)/1.15 var(--rx-display, system-ui); padding: 12px 5px; min-height: 70px; }
+.jp .jp-tile { border: none; font: 800 clamp(24px, 3.6vw, 56px)/1 var(--rx-display, system-ui); color: #ffc933; min-height: clamp(65px, 10vh, 115px); padding: 0; font-variant-numeric: tabular-nums; }
+.jp .jp-tile:hover:not(:disabled), .jp .jp-tile:focus-visible { background: #ffc933; color: #151531; outline-color: white; }
+.jp .jp-tile:disabled { background: #252641; color: #9296b8; cursor: default; }
+.jp-teams { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.jp-team { flex: 1 1 200px; padding: 15px 20px; border-radius: 18px; background: var(--rx-surface, #f3f3f8); justify-content: space-between; }
+.jp-team[aria-current=true] { background: #ffc933; color: #14142b; }
+.jp-team strong { font: 800 28px var(--rx-display, system-ui); font-variant-numeric: tabular-nums; }
+.jp-team small { display: block; }
+.jp .jp-dialog { background: transparent; color: white; border: 0; border-radius: 26px; width: min(92vw, 970px); max-height: 92dvh; padding: 0; text-align: center; perspective: 1400px; }
+.jp-dialog::backdrop { background: rgb(10 12 35 / 76%); }
+.jp-dialog .jp-actions { justify-content: center; }
+.jp-dialog .jp-actions button { border-color: #aab4ff; }
+.jp-dialog .jp-actions .jp-go { background: #ffc933; color: #14142b; border: none; }
+.jp .jp-dialog h2 { color: #ffc933; text-align: center; font-size: clamp(20px, 2.5vw, 32px); }
+.jp-dialog .jp-question { font: 800 clamp(25px, 4vw, 54px)/1.15 var(--rx-display, system-ui); margin: 32px auto; }
+.jp-dialog .jp-answer { background: white; color: #14142b; border-radius: 20px; padding: 22px; margin: 18px 0; font-size: clamp(22px, 3vw, 40px); font-weight: 700; animation: jp-pop .28s ease-out; }
+.jp-dialog .jp-answer small { display: block; font-size: 15px; color: #575776; }
+.jp-results { max-width: 800px; margin: auto; }
+.jp-ranking { padding: 0; list-style: none; }
+.jp-ranking li { padding: 18px; font-size: 21px; border-radius: 16px; background: var(--rx-surface,#f3f3f8); margin: 10px 0; }
+.jp-ranking li[data-winner=true] { color: #14142b; background: #ffc933; }
+.jp-ranking strong { margin-left: auto; font-size: 30px; }
+.jp-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+.jp-confetti i { position: absolute; top: -20px; width: 8px; height: 16px; animation: jp-fall 1.25s ease-in forwards; }
+@keyframes jp-fall { to { transform: translateY(110vh) rotate(580deg); } }
+@keyframes jp-flip {
+  from { transform: rotateY(180deg) scale(.72); }
+  to { transform: rotateY(0deg) scale(1); }
+}
+.jp-flip { position: relative; transform-style: preserve-3d; animation: jp-flip .46s cubic-bezier(.21,.7,.27,1); }
+.jp-front, .jp-back { backface-visibility: hidden; border-radius: 26px; }
+.jp-front { position: absolute; inset: 0; display: grid; place-items: center; transform: rotateY(180deg); background: #2b3fe0; color: #ffc933; font: 800 72px var(--rx-display, system-ui); }
+.jp-back { background: #1827b5; padding: clamp(18px, 4vw, 52px); }
+.jp-speaker { font-size: clamp(18px, 2vw, 24px); }
+.jp-speaker strong { color: #ffc933; }
+@keyframes jp-pop { from { opacity: 0; transform: scale(.9); } }
+@media (max-width: 840px) {
+  .jp-setup { grid-template-columns: minmax(0, 1fr); }
+  .jp header h1 { order: -1; flex-basis: 100%; }
+  .jp-category { font-size: clamp(11px, 3vw, 17px); padding: 8px 3px; }
+  .jp .jp-tile { font-size: clamp(18px, 5vw, 28px); min-height: 64px; }
+  .jp-team { flex: 1 1 135px; padding: 12px; }
+  .jp-board { border-radius: 14px; }
+  .jp-category, .jp .jp-tile { border-radius: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jp *, .jp-dialog { transition: none !important; animation: none !important; }
+  .jp-confetti { display: none; }
+}

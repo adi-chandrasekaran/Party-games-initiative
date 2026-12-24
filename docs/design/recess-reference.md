@@ -76,7 +76,7 @@ the same family.
 
 - **Ground and panels:** the page is `--rx-ground`; setup forms, lobbies, and result panels are
   `--rx-surface` blocks with a 24 px radius. No gradients, glows, glass blur, or text shadows.
-- **Group colour:** games you host or join with friends (Imposter, Crossword)
+- **Group colour:** games you host or join with friends (Imposter, Crossword, Jeopardy)
   use cobalt for their main action and highlighted surfaces. Deck study games (Flashcards, Quiz
   Bowl, Word Match) use yellow for the surface being studied, with an ink pill as the action.
   This matches the launcher tiles that open them.
@@ -93,5 +93,7 @@ the same family.
 ## Accessibility
 
 Text contrast is at least 4.5:1. Every control is a real button, link, or input with an
-accessible name, shows a visible focus ring, and works from the keyboard. Motion is limited to a
-small hover lift and is disabled when the user prefers reduced motion.
+accessible name, shows a visible focus ring, and works from the keyboard. The shell uses a small hover lift.
+Crossword animates panels on entry. Jeopardy flips a selected tile, reveals the answer with
+a short scale animation and shows confetti for scored answers and the finale.
+The games disable these effects when the user prefers reduced motion.

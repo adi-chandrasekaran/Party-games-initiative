@@ -81,6 +81,7 @@ const ICON_PATHS = {
     </>
   ),
   crossword: <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z" />,
+  jeopardy: <path d="M3 4h18v16H3zM3 9h18M3 14h18M9 4v16M15 4v16" />,
   flashcards: (
     <>
       <rect x="3" y="7" width="14" height="11" rx="2" />
@@ -376,7 +377,7 @@ function LauncherTile({ app, tone, size, actionLabel, onLaunch }) {
         <span className="rx-tile__title">{formatAppTitle(app.title)}</span>
         <span className="rx-tile__text">{app.subtitle}</span>
       </span>
-      <span className="rx-pill">{actionLabel}</span>
+      <span className="rx-pill">{app.actionLabel || actionLabel}</span>
     </button>
   );
 }

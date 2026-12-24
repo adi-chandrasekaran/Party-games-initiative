@@ -52,7 +52,7 @@ for (const title of internalArcadeLaunchers) {
 test("retired games are unavailable in both shells and through platform access", async ({ page }) => {
   for (const shell of ["recess", "figma"]) {
     await page.goto("/?dev-auth=1&workspace=arcade&shell=" + shell);
-    await expect(page.locator(".rx-tile, .launchCardButton")).toHaveCount(5);
+    await expect(page.locator(".rx-tile, .launchCardButton")).toHaveCount(6);
     await expect(page.getByText(/quiz shooter|build a beast/i)).toHaveCount(0);
   }
   for (const id of ["quiz-shooter", "build-a-beast"]) {
