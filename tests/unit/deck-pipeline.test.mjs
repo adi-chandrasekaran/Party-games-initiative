@@ -16,5 +16,5 @@ test("deck extraction produces structured items and never exposes source bytes i
   const deck = { id: "deck-1", title: "Biology", text: "Mitosis\nCell division", items, sourceDataUrl: "data:application/pdf;base64,secret" };
   assert.equal(deckSummary(deck).sourceDataUrl, undefined);
   assert.deepEqual(deckForGame(deck, "imposter").terms, ["Mitosis", "Osmosis"]);
-  assert.equal(deckForGame(deck, "quiz-shooter").items[0].definition, "Cell division");
+  assert.equal(deckForGame(deck, "quiz-bowl").items[0].definition, "Cell division");
 });

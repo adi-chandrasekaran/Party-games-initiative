@@ -1,5 +1,5 @@
 import { listPlatformGames } from "@forge/app-registry";
-import { readPostgresStore, writePostgresStore } from "./postgres-store.js";
+import { readPostgresStore, updatePostgresStore } from "./postgres-store.js";
 
 const PLATFORM_DATA_STORE_ID = "platform-registry";
 export const PLATFORM_ROLES = ["admin", "teacher", "student"];
@@ -32,19 +32,36 @@ function defaultPlatformData() {
 
 export async function readPlatformData() {
   const data = await readPostgresStore(defaultPlatformData(), PLATFORM_DATA_STORE_ID);
+  return activePlatformData(data);
+}
+
+export function activePlatformData(data) {
+  const saved = new Map((data.gameConfigs || []).map(game => [game.id, game]));
+  const gameConfigs = GAME_SEED.map(game => ({
+    ...game, ...saved.get(game.id), route: game.route, title: game.title,
+  }));
   const users = Array.isArray(data.users) ? data.users : [];
   for (const user of users) {
+    user.hostGameIds = (user.hostGameIds || []).filter(id => gameConfigs.some(game => game.id === id));
     if (user.role === "owner") user.role = "admin";
     else if (!PLATFORM_ROLES.includes(user.role)) user.role = "student";
   }
   return {
     users,
-    gameConfigs: Array.isArray(data.gameConfigs) ? data.gameConfigs : [],
+    gameConfigs,
   };
 }
 
 export async function writePlatformData(data) {
-  await writePostgresStore(data, PLATFORM_DATA_STORE_ID);
+  await updatePostgresStore(defaultPlatformData(), stored => {
+    const retired = (stored.gameConfigs || []).filter(game => !GAME_SEED.some(active => active.id === game.id));
+    stored.gameConfigs = [...data.gameConfigs, ...retired];
+    stored.users = data.users.map(user => {
+      const original = (stored.users || []).find(entry => entry.id === user.id);
+      const assignments = (original?.hostGameIds || []).filter(id => retired.some(game => game.id === id));
+      return { ...user, hostGameIds: [...(user.hostGameIds || []), ...assignments] };
+    });
+  }, PLATFORM_DATA_STORE_ID);
 }
 
 function normalizeLookup(value) {

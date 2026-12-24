@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import http from "node:http";
+import { appManifests } from "@forge/app-registry";
 
 process.env.DATABASE_URL ||= "postgresql://forge:forge-local-password@127.0.0.1:5432/forge";
 process.env.GOOGLE_CLIENT_ID = "fixture-client";
@@ -30,7 +31,7 @@ test("only the configured owner can read the dashboard and persist planning item
     const ownerCookie = String(owner.headers["set-cookie"]).split(";")[0];
     const dashboard = await request(server, "/api/admin/dashboard", { headers: { Cookie: ownerCookie } });
     assert.equal(dashboard.status, 200);
-    assert.equal(dashboard.payload.stats.ratings.length, 10);
+    assert.deepEqual(dashboard.payload.stats.ratings.map(app => app.id), appManifests.map(app => app.id));
     assert.equal(dashboard.payload.permissions.length, 6);
 
     const note = await request(server, "/api/admin/planning/notes", { method: "POST", body: { text: "Review feedback today" }, headers: { Cookie: ownerCookie } });

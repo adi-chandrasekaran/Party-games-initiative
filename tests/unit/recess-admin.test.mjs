@@ -43,8 +43,8 @@ test("counts read naturally for zero, one, and many", () => {
 });
 
 test("play tiles show the registry title in title case, or the empty text when nothing has been played", () => {
-  assert.deepEqual(playFigure({ id: "quiz-shooter", title: "QUIZ SHOOTER", count: 9 }, "No plays yet"), {
-    value: "Quiz Shooter",
+  assert.deepEqual(playFigure({ id: "quiz-bowl", title: "QUIZ BOWL", count: 9 }, "No plays yet"), {
+    value: "Quiz Bowl",
     detail: "9 plays",
     empty: false,
   });

@@ -35,12 +35,12 @@ test("preview navigation retains the explicit preview query", async ({ page }) =
   await expect(page.locator("html")).toHaveAttribute("data-forge-preview", "figma");
 });
 
-test("preview keeps its visual boundary across all six Arcade game launches", async ({ page }) => {
+test("preview keeps its visual boundary across all four Arcade game launches", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
   await expect(page.getByRole("button", { name: "IMPOSTER" })).toBeVisible();
-  await expect(page.locator(".launchCardButton")).toHaveCount(6);
+  await expect(page.locator(".launchCardButton")).toHaveCount(4);
 
-  for (const title of ["IMPOSTER", "QUIZ SHOOTER", "BUILD A BEAST"]) {
+  for (const title of ["IMPOSTER"]) {
     await page.getByRole("button", { name: title }).click();
     const frame = page.locator(".sameOriginMicroappFrame");
     await expect(frame).toHaveAttribute("src", /dev-auth=1/);
@@ -63,8 +63,8 @@ test("preview keeps its visual boundary across all six Arcade game launches", as
 test("preview launcher cards have one contained action and uniform icons", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
   const cards = page.locator(".launchCardButton");
-  await expect(cards).toHaveCount(6);
-  await expect(cards.locator(".launchCardCta")).toHaveCount(6);
+  await expect(cards).toHaveCount(4);
+  await expect(cards.locator(".launchCardCta")).toHaveCount(4);
 
   const measurements = await cards.evaluateAll((nodes) => nodes.map((node) => {
     const frame = node.querySelector(".launchCardFrame").getBoundingClientRect();
@@ -91,10 +91,10 @@ test("preview launcher cards have one contained action and uniform icons", async
   expect(measurements.every((card) => card.pseudoHidden && card.wrapperIsFlat)).toBe(true);
 });
 
-test("preview uses a six-card Arcade row, centered requests, and one shell back action", async ({ page }) => {
+test("preview uses a four-card Arcade row, centered requests, and one shell back action", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
   const cards = page.locator(".launchCardButton");
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(4);
   const cardTops = await cards.evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().top)));
   expect(new Set(cardTops).size).toBe(1);
 
@@ -118,9 +118,9 @@ test("preview uses a six-card Arcade row, centered requests, and one shell back 
   await expect(page.locator(".requestOnlyPanel .workspaceHero h2")).toHaveCSS("font-size", "16px");
 });
 
-test("preview hides the duplicate Forge link in all three embedded multiplayer games", async ({ page }) => {
+test("preview hides the duplicate Forge link in Imposter", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
-  for (const title of ["IMPOSTER", "QUIZ SHOOTER", "BUILD A BEAST"]) {
+  for (const title of ["IMPOSTER"]) {
     await page.getByRole("button", { name: title }).click();
     const frame = page.locator(".sameOriginMicroappFrame");
     await expect(frame.contentFrame().locator(".partyBackBtn, .party-back-button")).toBeHidden();
@@ -132,7 +132,7 @@ test("preview hides the duplicate Forge link in all three embedded multiplayer g
 test("preview keeps multiplayer deck controls inside a compact drawer and scrolls game pages", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
 
-  for (const title of ["IMPOSTER", "QUIZ SHOOTER", "BUILD A BEAST"]) {
+  for (const title of ["IMPOSTER"]) {
     await page.getByRole("button", { name: title }).click();
 
     const canvas = page.locator(".sameOriginMicroappCanvas");

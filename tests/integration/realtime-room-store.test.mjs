@@ -11,9 +11,9 @@ test("realtime rooms are shared, expire, and can be cleaned up", async () => {
   const roomId = `room-${Date.now()}`;
   try {
     await first.migrate();
-    await first.save({ gameId: "quiz-shooter", roomId, payload: { hostUserId: "host", participants: ["host"] }, expiresAt: new Date(Date.now() + 60_000) });
-    assert.deepEqual((await second.load("quiz-shooter", roomId))?.payload, { hostUserId: "host", participants: ["host"] });
-    await first.save({ gameId: "quiz-shooter", roomId: `${roomId}-expired`, payload: {}, expiresAt: new Date(Date.now() - 1_000) });
+    await first.save({ gameId: "quiz-bowl", roomId, payload: { hostUserId: "host", participants: ["host"] }, expiresAt: new Date(Date.now() + 60_000) });
+    assert.deepEqual((await second.load("quiz-bowl", roomId))?.payload, { hostUserId: "host", participants: ["host"] });
+    await first.save({ gameId: "quiz-bowl", roomId: `${roomId}-expired`, payload: {}, expiresAt: new Date(Date.now() - 1_000) });
     assert.ok(await second.cleanup() >= 1, "removes this test's expired room even when another suite left an expired room behind");
   } finally {
     await firstPool.end();

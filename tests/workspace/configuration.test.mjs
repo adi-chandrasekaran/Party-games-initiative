@@ -15,10 +15,6 @@ const expectedPackages = [
   "apps/planner-habit",
   "apps/planner-timer",
   "apps/planner-todo",
-  "apps/quiz-shooter/client",
-  "apps/quiz-shooter/server",
-  "apps/build-a-beast/client",
-  "apps/build-a-beast/server",
 ];
 
 test("workspace lists the active packages and shared foundations", async () => {

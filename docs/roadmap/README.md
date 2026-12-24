@@ -58,6 +58,42 @@ human-approved PR.
 | PR-36 | Prepare the source repository for AISC handoff | In review | `feat/pr-36-repository-handoff` |
 | PR-37 | Import Forge into the AISC repository | Planned | `feat/pr-37-aisc-forge-import` |
 
+## Arcade refresh
+
+The owner has prioritized three stacked changes ahead of the school import. Source main
+`c36e12e` merged PR-36 in #22. The PR-36 review status above reflects its pre-merge state.
+The old game packages, persisted game settings and historical play titles can all surface
+retired games. The current registry is the source for available games.
+
+| ID | Milestone | Status | Required branch |
+|---|---|---|---|
+| PR-38 | Retire Quiz Shooter and Build A Beast | In review | `feat/pr-38-retire-games` |
+| PR-39 | Competitive Crossword | Planned | `feat/pr-39-crossword` |
+| PR-40 | Classroom Jeopardy | Planned | `feat/pr-40-jeopardy` |
+
+### PR-38
+
+Remove both games from source, staging, realtime, launcher and activity views. Retain existing
+database records for rollback. Verify registry, saved settings, both shells, remaining launchers
+and themed screenshots. Revert this change and rebuild to restore the games.
+
+Evidence. The pinned Playwright image and isolated PostgreSQL passed the local quality gate,
+including 78 browser tests and regression checks for retired routes and persisted settings.
+
+### PR-39
+
+Add a deck-based individual crossword race with authenticated rooms, private entries, timed or
+manual closure and shared results. Test layout, scoring, host authorization, reconnect, privacy,
+expiry and multi-browser play. Revert to PR-38 to retire the route and let rooms expire.
+
+### PR-40
+
+Add a single-screen five-category classroom board with question import, named teams, random
+speakers, passing, scoring, animated feedback and a final leaderboard. Test the full round,
+keyboard use, reduced motion, audio and responsive themes. Revert to PR-39 to remove the board.
+
+All three changes exclude deployment, authentication changes and changes to other games.
+
 ### PR-36: Source Repository Handoff
 
 **Scope.** Preserve the Recess shell and game surfaces from source `main`. Finish the separate

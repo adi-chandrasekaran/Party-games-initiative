@@ -25,8 +25,6 @@ forge/
 |-- microapps/
 |   |-- arcade/
 |   |   |-- imposter/
-|   |   |-- quiz-shooter/
-|   |   |-- build-a-beast/
 |   |   |-- flashcards/
 |   |   |-- quiz-bowl/
 |   |   `-- word-match/
