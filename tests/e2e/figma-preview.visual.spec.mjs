@@ -47,7 +47,7 @@ test("preview keeps its visual boundary across all four Arcade game launches", a
     await expect(frame.contentFrame().locator("html")).toHaveAttribute("data-forge-preview", "figma");
     await expect(frame.contentFrame().locator(".backButton")).toBeHidden();
     await expect(frame.contentFrame().locator(".partyBackBtn, .party-back-button")).toBeHidden();
-    await expect(page.locator(".gameDeckLibrary")).toBeVisible();
+    await expect(frame.contentFrame().locator("#modeSelect")).toBeVisible();
     await page.getByRole("button", { name: "Back to Arcade" }).click();
   }
 
@@ -129,19 +129,18 @@ test("preview hides the duplicate Forge link in Imposter", async ({ page }) => {
   }
 });
 
-test("preview keeps multiplayer deck controls inside a compact drawer and scrolls game pages", async ({ page }) => {
+test("preview shows Imposter deck selection only in deck mode and scrolls game pages", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
 
   for (const title of ["IMPOSTER"]) {
     await page.getByRole("button", { name: title }).click();
 
     const canvas = page.locator(".sameOriginMicroappCanvas");
-    const drawer = canvas.locator("details.gameDeckLibraryCompact");
-    await expect(drawer).toBeVisible();
-    await expect(drawer).not.toHaveAttribute("open", "");
-    await drawer.locator("summary").click();
-    await expect(drawer).toHaveAttribute("open", "");
-    await expect(drawer.locator("select")).toBeVisible();
+    const game = canvas.locator("iframe").contentFrame();
+    await expect(canvas.locator(".gameDeckLibrary")).toHaveCount(0);
+    await expect(game.locator("#sharedDeckSelect")).toBeHidden();
+    await game.locator("#modeSelect").selectOption({ label: "Upload deck" });
+    await expect(game.locator("#sharedDeckSelect")).toBeVisible();
 
     const scrollsWhenContentOverflows = await page.locator(".workspaceStage").evaluate((stage) => {
       const originalHeight = stage.style.minHeight;

@@ -12,6 +12,12 @@ test("registry declares every current arcade and planner product app", () => {
   assert.equal(appManifests.filter((manifest) => manifest.area === "planner").length, 4);
 });
 
+test("Imposter owns its deck controls and remains compatible with shared decks", () => {
+  const imposter = appManifests.find(app => app.id === "imposter");
+  assert.equal(imposter.deckCapability, "optional");
+  assert.equal(imposter.deckPicker, "in-game");
+});
+
 test("registry rejects duplicate IDs, routes, and compatibility fields", () => {
   const duplicateId = appManifests.map((manifest) => ({ ...manifest }));
   duplicateId[1].id = duplicateId[0].id;

@@ -71,6 +71,37 @@ retired games. The current registry is the source for available games.
 | PR-39 | Competitive Crossword | Planned | `feat/pr-39-crossword` |
 | PR-40 | Classroom Jeopardy | Planned | `feat/pr-40-jeopardy` |
 
+### Imposter updates
+
+The owner prioritized these two changes. Main at `720cf9c` contains #23. GitHub merged
+#24 and #25 into the prior feature branches, so the preview includes additional games.
+
+| ID | Milestone | Status | Required branch |
+|---|---|---|---|
+| PR-41 | Imposter word sources | In review | `feat/pr-41-imposter-sources` |
+| PR-42 | Imposter restart and roster | Planned | `feat/pr-42-imposter-replay` |
+
+#### PR-41
+
+The setup in `apps/imposter/script.js` displays all fields and uses typed text even when
+another source is active. The hub also renders a second deck picker. Show only the selected
+source, support shared deck terms and built-in topics, then choose the imposter count.
+Verify source switching, validation, deck selection and both themes at desktop and narrow
+widths. Revert PR-41 and rebuild to restore the previous setup.
+
+Evidence. The local quality gate covers all three options, a stale manual word, two imposters,
+an Arcade upload, invalid counts, and desktop and narrow screenshots in both themes.
+
+#### PR-42
+
+The reveal heading shows a calculated counter that starts at 1/0 for three players. Voting
+removes names from the setup list and restart bypasses word choice. Remove the counter,
+return to setup on restart and preserve the editable roster through eliminations. Verify
+reveal, voting, replay, manual removal and exit. Revert PR-42 and rebuild to restore prior
+restart behavior.
+
+Both changes exclude other games, authentication, deployment and changes to voting rules.
+
 ### PR-38
 
 Remove both games from source, staging, realtime, launcher and activity views. Retain existing

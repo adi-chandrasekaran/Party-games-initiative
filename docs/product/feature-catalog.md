@@ -61,7 +61,9 @@ are unchanged, and the legacy shell at `?shell=figma` shows each game as it was.
 
 ### Imposter
 
-- Supports manual secret words.
+- Word source offers Enter manually, Random and Upload deck. Only the selected source's
+  controls appear before the imposter count. Random uses the built-in language and topic
+  lists with optional difficulty. Upload deck selects from Arcade → Decks.
 - Supports randomized words from language/topic presets.
 - Supports easy, medium, and hard difficulty presets where content exists.
 - Supports selecting an already uploaded deck without re-uploading it.
@@ -117,7 +119,7 @@ list.
 - Authenticated users can name and upload PDF decks.
 - Uploaded decks are associated with the user and remain in a shared library until the owner removes them.
 - A deck selection is scoped to a compatible Arcade game; launcher pages and Planner tools never display a global selected deck.
-- Compatible Arcade games can select an existing library deck or upload a new PDF from their own game surface.
+- Compatible Arcade games can select an existing library deck. Imposter uses the Arcade Decks tab for uploads.
 - Compatible games select existing decks through the shared deck library.
 - Games consume structured material appropriate to their format rather than displaying an
   entire PDF as one prompt.
