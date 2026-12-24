@@ -79,7 +79,7 @@ The owner prioritized these two changes. Main at `720cf9c` contains #23. GitHub 
 | ID | Milestone | Status | Required branch |
 |---|---|---|---|
 | PR-41 | Imposter word sources | In review | `feat/pr-41-imposter-sources` |
-| PR-42 | Imposter restart and roster | Planned | `feat/pr-42-imposter-replay` |
+| PR-42 | Imposter restart and roster | In review | `feat/pr-42-imposter-replay` |
 
 #### PR-41
 
@@ -99,6 +99,10 @@ removes names from the setup list and restart bypasses word choice. Remove the c
 return to setup on restart and preserve the editable roster through eliminations. Verify
 reveal, voting, replay, manual removal and exit. Revert PR-42 and rebuild to restore prior
 restart behavior.
+
+Evidence. The restart tests cover three-player reveals, eliminations, a changed secret word,
+manual removal, deck and topic selection, exit, and continuing after a tie. The combined
+six-game preview was checked in Chromium.
 
 Both changes exclude other games, authentication, deployment and changes to voting rules.
 

@@ -2,13 +2,13 @@
 // ORIGINAL VARIABLES
 // =========================
 
+const roster = [];
 let players = [];
 let assignments = [];
 let currentIndex = 0;
 let word = "";
 let imposters = 1;
 
-let votes = {};
 let votingTurnIndex = 0;
 let voteCounts = {};
 let starterIndex = 0;
@@ -16,10 +16,6 @@ let starterIndex = 0;
 let sharedDecks = [];
 let selectedSharedDeckId = "";
 const sharedDeckStorageKey = "imposter:selectedSharedDeckId";
-
-// 🆕 ROUND SYSTEM
-let round = 1;
-let totalRounds = 1;
 
 if (
   window.__FORGE_LOCAL_PREVIEW__ === true &&
@@ -397,6 +393,7 @@ function goToPlayers() {
   error.textContent = "";
   document.getElementById("playerError").textContent = "";
   show("playersScreen");
+  window.scrollTo(0, 0);
 }
 
 // =========================
@@ -409,7 +406,7 @@ function addPlayer() {
 
   if (!name) return;
 
-  players.push(name); // ✅ ONLY push clean name
+  roster.push(name);
 
   input.value = "";
 
@@ -418,25 +415,27 @@ function addPlayer() {
 
 // 🆕 REMOVE PLAYER
 function removePlayer(index) {
-  players.splice(index, 1);
+  roster.splice(index, 1);
   renderPlayers();
 }
 
 function renderPlayers() {
-  let html = "";
-
-  players.forEach((p, i) => {
-    html += `
-      <div class="playerTag">
-        ${p}
-        <button type="button" class="removePlayerBtn" onclick="removePlayer(${i})" aria-label="Remove ${p}">X</button>
-      </div>
-    `;
+  const list = document.getElementById("playersList");
+  list.replaceChildren();
+  roster.forEach((name, index) => {
+    const tag = document.createElement("div");
+    tag.className = "playerTag";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "removePlayerBtn";
+    remove.setAttribute("aria-label", "Remove " + name);
+    remove.textContent = "X";
+    remove.onclick = () => removePlayer(index);
+    tag.append(name, remove);
+    list.append(tag);
   });
-
-  document.getElementById("playersList").innerHTML = html;
+  document.getElementById("playerError").textContent = "";
 }
-
 
 // =========================
 // GAME START (UPDATED)
@@ -444,35 +443,25 @@ function renderPlayers() {
 
 function startGame() {
   const error = document.getElementById("playerError");
-  if (players.length < 3) {
+  if (roster.length < 3) {
     error.textContent = "Need at least 3 players.";
     return;
   }
 
-  if (imposters >= players.length) {
+  if (imposters >= roster.length) {
     error.textContent = "Choose fewer imposters than players.";
     return;
   }
   error.textContent = "";
 
-  // 🆕 ROUND CALCULATION
-  totalRounds = players.length - 3;
-  round = 1;
+  // Voting can eliminate players from this game without changing the setup roster.
+  players = [...roster];
+  assignments = players.map(() => word);
 
-  setupRound();
-}
-
-// 🆕 SETUP EACH ROUND
-function setupRound() {
-
-  assignments = [...players].map(() => word);
-
-  let shuffled = [...players]
-    .map((p, i) => ({ p, i }))
-    .sort(() => 0.5 - Math.random());
+  const shuffled = players.map((_, i) => i).sort(() => 0.5 - Math.random());
 
   for (let i = 0; i < imposters; i++) {
-    assignments[shuffled[i].i] = "IMPOSTER";
+    assignments[shuffled[i]] = "IMPOSTER";
   }
 
   currentIndex = 0;
@@ -487,8 +476,7 @@ function setupRound() {
 // =========================
 
 function updatePlayer() {
-  document.getElementById("currentPlayer").innerText =
-    players[currentIndex] + ` (Round ${round}/${totalRounds})`;
+  document.getElementById("currentPlayer").innerText = players[currentIndex];
 
   document.getElementById("wordDisplay").innerText = "";
 }
@@ -515,7 +503,7 @@ function nextPlayer() {
 
 
 // =========================
-// START ROUND
+// DISCUSSION
 // =========================
 
 function pickStarter() {
@@ -533,42 +521,33 @@ function pickStarter() {
 // =========================
 
 function goToVoting() {
-  votes = {};
-  voteCounts = {};
+  voteCounts = Object.fromEntries(players.map(name => [name, 0]));
   votingTurnIndex = 0;
-
-  players.forEach(p => voteCounts[p] = 0);
 
   renderVoting();
   show("voteScreen");
 }
 
 function renderVoting() {
-  let currentVoter = players[votingTurnIndex];
+  const currentVoter = players[votingTurnIndex];
 
   document.getElementById("votingPlayer").innerText =
     currentVoter + " vote";
 
-  let html = "";
-
-  players.forEach(p => {
-    let dots = "⚪".repeat(voteCounts[p]);
-
-    html += `
-      <div class="voteBox" onclick="castVote('${p}')">
-        ${p}
-        <div>${dots}</div>
-      </div>
-    `;
-  });
-
-  document.getElementById("voteGrid").innerHTML = html;
+  const grid = document.getElementById("voteGrid");
+  grid.replaceChildren();
+  for (const name of players) {
+    const box = document.createElement("div");
+    box.className = "voteBox";
+    box.onclick = () => castVote(name);
+    const dots = document.createElement("div");
+    dots.textContent = "⚪".repeat(voteCounts[name]);
+    box.append(name, dots);
+    grid.append(box);
+  }
 }
 
 function castVote(target) {
-  let voter = players[votingTurnIndex];
-
-  votes[voter] = target;
   voteCounts[target]++;
 
   votingTurnIndex++;
@@ -604,9 +583,9 @@ function finishVoting() {
     return;
   }
 
-  let eliminated = top[0];
-  let index = players.indexOf(eliminated);
-  let isImposter = assignments[index] === "IMPOSTER";
+  const eliminated = top[0];
+  const index = players.indexOf(eliminated);
+  const isImposter = assignments[index] === "IMPOSTER";
 
   players.splice(index, 1);
   assignments.splice(index, 1);
@@ -614,12 +593,14 @@ function finishVoting() {
   let impostersLeft = assignments.filter(a => a === "IMPOSTER").length;
   let normalPlayersLeft = assignments.length - impostersLeft;
 
+  const safeName = document.createElement("span");
+  safeName.textContent = eliminated;
   if (isImposter) {
 
     if (impostersLeft === 0) {
       document.getElementById("resultText").innerHTML = `
         <div class="resultBox">
-          <h1>${eliminated} was the IMPOSTER</h1>
+          <h1>${safeName.innerHTML} was the IMPOSTER</h1>
           <h2>ALL IMPOSTERS ELIMINATED</h2>
           <p>YOU WIN</p>
         </div>
@@ -632,7 +613,7 @@ function finishVoting() {
 
     document.getElementById("resultText").innerHTML = `
       <div class="resultBox">
-        <h1>${eliminated} was an IMPOSTER</h1>
+        <h1>${safeName.innerHTML} was an IMPOSTER</h1>
         <h2>BUT WAIT</h2>
         <p>There is still an imposter among you</p>
       </div>
@@ -645,13 +626,14 @@ function finishVoting() {
 
   if (impostersLeft >= normalPlayersLeft) {
 
-    let imposterNames = players.filter((p, i) => assignments[i] === "IMPOSTER");
+    const imposterNames = players.filter((p, i) => assignments[i] === "IMPOSTER");
+    safeName.textContent = imposterNames.join(", ");
 
     document.getElementById("resultText").innerHTML = `
       <div class="resultBox">
         <h2>There are more imposters than players</h2>
         <h1>IMPOSTERS WIN</h1>
-        <p>Imposters were: ${imposterNames.join(", ")}</p>
+        <p>Imposters were: ${safeName.innerHTML}</p>
       </div>
     `;
 
@@ -662,7 +644,7 @@ function finishVoting() {
 
   document.getElementById("resultText").innerHTML = `
     <div class="resultBox">
-      <h1>${eliminated} was NOT the imposter</h1>
+      <h1>${safeName.innerHTML} was NOT the imposter</h1>
     </div>
   `;
 
@@ -674,7 +656,7 @@ function finishVoting() {
 // CONTINUE
 // =========================
 
-function continueRound() {
+function continueGame() {
   starterIndex = (starterIndex + 1) % players.length;
 
   document.getElementById("starter").innerText =
@@ -684,33 +666,44 @@ function continueRound() {
 }
 
 // =========================
-// 🆕 RESTART SAME PLAYERS
-// =========================
-
-function restartSamePlayers() {
-  show("playersScreen");
-}
-
-
-// =========================
-// EXIT
+// RESTART AND EXIT
 // =========================
 
 function restartGame() {
-  // reset round/game state ONLY
-  round = 1;
+  players = [];
   assignments = [];
+  word = "";
   currentIndex = 0;
-  votes = {};
+  starterIndex = 0;
   voteCounts = {};
   votingTurnIndex = 0;
-
-  // KEEP players array intact
-  if (selectedSharedDeckId) {
-    window.localStorage.setItem(sharedDeckStorageKey, selectedSharedDeckId);
+  hideWord();
+  for (const id of ["currentPlayer", "starter", "votingPlayer"]) {
+    document.getElementById(id).textContent = "";
   }
+  document.getElementById("voteGrid").replaceChildren();
+  document.getElementById("resultText").replaceChildren();
+  document.getElementById("playerName").value = "";
+  document.getElementById("setupError").textContent = "";
+  document.getElementById("playerError").textContent = "";
+  show("setup");
+  window.scrollTo(0, 0);
+}
+
+function exitGame() {
+  roster.length = 0;
+  renderPlayers();
+  document.getElementById("modeSelect").value = "manual";
+  imposters = 1;
+  document.getElementById("language").value = "English";
+  document.getElementById("difficultySelect").value = "any";
+  document.getElementById("word").value = "";
+  document.getElementById("imposters").value = "1";
+  selectSharedDeck("");
+  document.getElementById("sharedDeckSelect").value = "";
+  updateCategories();
   updateWordMode();
-  show("playersScreen");
+  restartGame();
 }
 
 updateCategories();

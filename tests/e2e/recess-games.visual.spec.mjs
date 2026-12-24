@@ -171,7 +171,7 @@ test("with shell=figma an embedded game is not marked for Recess", async ({ page
   await expect(root).not.toHaveAttribute("data-forge-theme", /.+/);
 });
 
-test("Imposter plays a full round in the Recess surface", async ({ page }) => {
+test("Imposter plays through voting in the Recess surface", async ({ page }) => {
   await openArcade(page, "light");
   await openGame(page, "Imposter");
   const frame = page.frameLocator(".sameOriginMicroappFrame");
