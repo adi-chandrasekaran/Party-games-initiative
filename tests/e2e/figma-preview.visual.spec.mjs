@@ -35,10 +35,10 @@ test("preview navigation retains the explicit preview query", async ({ page }) =
   await expect(page.locator("html")).toHaveAttribute("data-forge-preview", "figma");
 });
 
-test("preview keeps its visual boundary across all four Arcade game launches", async ({ page }) => {
+test("preview keeps its visual boundary across all five Arcade game launches", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
   await expect(page.getByRole("button", { name: "IMPOSTER" })).toBeVisible();
-  await expect(page.locator(".launchCardButton")).toHaveCount(4);
+  await expect(page.locator(".launchCardButton")).toHaveCount(5);
 
   for (const title of ["IMPOSTER"]) {
     await page.getByRole("button", { name: title }).click();
@@ -51,6 +51,9 @@ test("preview keeps its visual boundary across all four Arcade game launches", a
     await page.getByRole("button", { name: "Back to Arcade" }).click();
   }
 
+  await page.getByRole("button", { name: "CROSSWORD" }).click();
+  await expect(page.getByLabel("Terms and definitions")).toBeVisible();
+  await page.getByRole("button", { name: "Back to Arcade" }).click();
   for (const title of ["FLASHCARDS", "QUIZ BOWL", "WORD MATCH"]) {
     await page.getByRole("button", { name: title }).click();
     await expect(page.locator("html")).toHaveAttribute("data-forge-preview", "figma");
@@ -63,8 +66,8 @@ test("preview keeps its visual boundary across all four Arcade game launches", a
 test("preview launcher cards have one contained action and uniform icons", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
   const cards = page.locator(".launchCardButton");
-  await expect(cards).toHaveCount(4);
-  await expect(cards.locator(".launchCardCta")).toHaveCount(4);
+  await expect(cards).toHaveCount(5);
+  await expect(cards.locator(".launchCardCta")).toHaveCount(5);
 
   const measurements = await cards.evaluateAll((nodes) => nodes.map((node) => {
     const frame = node.querySelector(".launchCardFrame").getBoundingClientRect();
@@ -91,10 +94,10 @@ test("preview launcher cards have one contained action and uniform icons", async
   expect(measurements.every((card) => card.pseudoHidden && card.wrapperIsFlat)).toBe(true);
 });
 
-test("preview uses a four-card Arcade row, centered requests, and one shell back action", async ({ page }) => {
+test("preview uses a five-card Arcade row, centered requests, and one shell back action", async ({ page }) => {
   await page.goto("/?dev-auth=1&shell=figma&workspace=arcade");
   const cards = page.locator(".launchCardButton");
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(5);
   const cardTops = await cards.evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().top)));
   expect(new Set(cardTops).size).toBe(1);
 

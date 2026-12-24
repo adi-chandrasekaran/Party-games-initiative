@@ -14,6 +14,8 @@ without evidence.
 - [`ADR-0007-fly-deployment.md`](ADR-0007-fly-deployment.md)
 - [`ADR-0008-recess-shell-design.md`](ADR-0008-recess-shell-design.md)
 
+- [ADR-0009 Crossword rooms](ADR-0009-crossword-rooms.md)
+
 ## Format
 
 Each ADR records status, context, decision, consequences, and superseding decisions. Accepted

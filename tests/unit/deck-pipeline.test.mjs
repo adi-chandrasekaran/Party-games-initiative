@@ -11,6 +11,7 @@ test("deck pipeline validates PDF signatures, size, title, and filename", () => 
 });
 
 test("deck extraction produces structured items and never exposes source bytes in summaries", () => {
+  assert.equal(extractDeckItems("CAT : Pet\nART : Creative work").length, 2);
   const items = extractDeckItems("Mitosis\nCell division\nOsmosis - Water movement");
   assert.deepEqual(items.map((item) => item.term), ["Mitosis", "Osmosis"]);
   const deck = { id: "deck-1", title: "Biology", text: "Mitosis\nCell division", items, sourceDataUrl: "data:application/pdf;base64,secret" };

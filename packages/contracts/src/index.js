@@ -4,6 +4,7 @@ export const DECK_CAPABILITIES = Object.freeze(["none", "optional", "required"])
 export const LAUNCH_MODES = Object.freeze(["same-origin", "embedded"]);
 
 export const API_CONTRACTS = Object.freeze({
+  crossword: Object.freeze({ method: "POST", path: "/api/crossword" }),
   platformGames: Object.freeze({ method: "GET", path: "/api/platform/games" }),
   gameAccess: Object.freeze({ method: "GET", path: "/api/platform/game-access/:gameId" }),
   canHost: Object.freeze({ method: "POST", path: "/api/platform/can-host" }),

@@ -215,9 +215,9 @@ async function extractPdfText(buffer) {
     const page = await document.getPage(pageNumber);
     const content = await page.getTextContent();
     const text = content.items
-      .map((item) => (typeof item.str === "string" ? item.str : ""))
-      .join(" ")
-      .replace(/\s+/g, " ")
+      .map(item => typeof item.str === "string" ? item.str + (item.hasEOL ? "\n" : " ") : "")
+      .join("")
+      .replace(/[^\S\n]+/g, " ")
       .trim();
     if (text) {
       pages.push(text);
@@ -1242,7 +1242,7 @@ async function serveHubAsset(req, res, staticRoot, routePath) {
   }
 }
 
-export function createHubApiServer({ staticRoot } = {}) {
+export function createHubApiServer({ staticRoot, crossword } = {}) {
   return http.createServer(async (req, res) => {
   setCorsHeaders(req, res);
   const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
@@ -1269,6 +1269,27 @@ export function createHubApiServer({ staticRoot } = {}) {
       return sendJsonError(res, 403, "Request origin is not allowed.");
     }
 
+    if (req.method === "POST" && routePath === "/crossword" && crossword) {
+      const user = await realtimeUserFromCookie(req.headers.cookie);
+      if (!user) return sendJsonError(res, 401, "Sign in to play.");
+      const body = await readBody(req);
+      if (body?.action === "create" || body?.action === "join") {
+        const platform = await readPlatformData();
+        const game = platform.gameConfigs.find(entry => entry.id === "crossword");
+        if (!game?.isPublic || game.status !== "active") {
+          const allowed = canUserHostGame(platform, user.email, "crossword").canHost;
+          if (!allowed || body.action === "join") return sendJsonError(res, 403, "This game is unavailable.");
+        }
+      }
+      try {
+        const result = await crossword(user, body);
+        res.setHeader("Cache-Control", "no-store");
+        return json(res, 200, result);
+      } catch (error) {
+        if (error.code) throw error;
+        return sendJsonError(res, 400, error.message);
+      }
+    }
     if (req.method === "GET" && routePath === "/bootstrap") return await handleBootstrap(req, res);
     if (req.method === "POST" && routePath === "/signup") return await handleSignup(req, res);
     if (req.method === "POST" && routePath === "/login") return await handleLogin(req, res);
@@ -1340,9 +1361,9 @@ export function createHubApiServer({ staticRoot } = {}) {
   });
 }
 
-export async function startHubApiServer({ port = PORT, host = process.env.HOST || "127.0.0.1", staticRoot } = {}) {
+export async function startHubApiServer({ port = PORT, host = process.env.HOST || "127.0.0.1", staticRoot, crossword } = {}) {
   await syncPlatformDefaults().catch(() => null);
-  const server = createHubApiServer({ staticRoot });
+  const server = createHubApiServer({ staticRoot, crossword });
   await new Promise((resolve) => server.listen(port, host, resolve));
   console.log(`Hub API listening on http://${host}:${port}`);
   return server;

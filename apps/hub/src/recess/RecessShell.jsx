@@ -80,6 +80,7 @@ const ICON_PATHS = {
       <path d="M7.5 11h2M14.5 11h2" />
     </>
   ),
+  crossword: <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z" />,
   flashcards: (
     <>
       <rect x="3" y="7" width="14" height="11" rx="2" />
