@@ -4,6 +4,7 @@ packages:
   - packages/design-tokens
   - apps/hub
   - apps/crossword
+  - apps/jeopardy
   - apps/platform-server
   - apps/imposter
   - apps/planner-assignments

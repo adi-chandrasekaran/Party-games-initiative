@@ -20,4 +20,5 @@ export interface AppManifest {
   realtimeContract?: string;
   sameOriginEntry?: string;
   clientEntry?: string;
+  actionLabel?: string;
 }

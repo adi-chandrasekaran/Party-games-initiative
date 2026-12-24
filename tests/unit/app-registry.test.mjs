@@ -5,10 +5,10 @@ import { appManifests, validateAppRegistry } from "@forge/app-registry";
 
 test("registry declares every current arcade and planner product app", () => {
   assert.deepEqual(appManifests.map((manifest) => manifest.id), [
-    "imposter", "crossword", "flashcards", "quiz-bowl", "word-match",
+    "imposter", "crossword", "jeopardy", "flashcards", "quiz-bowl", "word-match",
     "habit-tracker", "todo-board", "timer", "assignments",
   ]);
-  assert.equal(appManifests.filter((manifest) => manifest.area === "arcade").length, 5);
+  assert.equal(appManifests.filter((manifest) => manifest.area === "arcade").length, 6);
   assert.equal(appManifests.filter((manifest) => manifest.area === "planner").length, 4);
 });
 
@@ -41,10 +41,11 @@ test("registry routes the five migrated micro-apps through the hub", () => {
 
 test("platform game records retain public host access after a same-origin migration", async () => {
   const { listPlatformGames } = await import("@forge/app-registry");
-  assert.deepEqual(listPlatformGames().map((game) => game.id), ["imposter", "crossword"]);
+  assert.deepEqual(listPlatformGames().map((game) => game.id), ["imposter", "crossword", "jeopardy"]);
   assert.deepEqual(listPlatformGames().map((game) => game.route), [
     "/arcade/imposter",
     "/arcade/crossword",
+    "/arcade/jeopardy",
   ]);
 });
 

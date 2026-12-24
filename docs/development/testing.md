@@ -30,7 +30,7 @@ Every user-facing roadmap PR must add or update Playwright coverage. Core journe
 - Sign in as AISC member and owner test identities.
 - Navigate all rail and workspace sidebar destinations.
 - Edit profile in place, scroll, change theme, and log out.
-- Launch all five arcade games and four planner apps.
+- Launch all six arcade games and four planner apps.
 - Create/host/join multiplayer rooms and handle invalid usernames.
 - Upload/select a deck and use it in compatible games.
 - Use each planner workflow and verify persistence.

@@ -1211,6 +1211,7 @@ const STATIC_CONTENT_TYPES = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
+  ".wav": "audio/wav",
 };
 
 async function serveHubAsset(req, res, staticRoot, routePath) {
